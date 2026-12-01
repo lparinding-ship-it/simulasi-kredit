@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1c31">
   <meta name="description" content="Kalkulator estimasi NIM dan margin kontribusi kredit perorangan PT. BPR Modern Express — offline dan responsif.">
-  <title>Kalkulator NIM MODEX V9.1 | Cetak Laporan Direksi</title>
+  <meta name="application-name" content="MODEX V9 Stable Edition — Kalkulator NIM KPEG PLUS">
+  <meta name="application-version" content="9 Stable Edition">
+  <title>MODEX V9 Stable Edition | Kalkulator NIM KPEG PLUS</title>
   <style>
 :root{--navy:#0c1d33;--ink:#142a44;--blue:#117ad1;--cyan:#12b7d9;--pale:#edf5fb;--bg:#f4f7fb;--line:#dce5ee;--muted:#708197;--soft:#91a1b1;--red:#cf4a55;--green:#158a73;--shadow:0 7px 30px rgba(15,47,83,.055);font-synthesis:none}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
@@ -123,7 +125,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .phase-chip.pension{color:#086a5a;background:#e3f6ed}
 @media(max-width:520px){.kpeg-fee-grid{grid-template-columns:1fr}}
 
-/* V8: pemilih produk selalu menampilkan pilihan lengkap, bukan datalist pencarian. */
+/* MODEX V9 Stable Edition: pemilih produk selalu menampilkan pilihan lengkap. */
 #product{cursor:pointer;appearance:auto;min-height:42px;font-weight:650;color:#183d61;background-color:#fff}
 #product optgroup{font-style:normal;font-weight:750;color:#2a587b}
 #product option{color:#183d61;font-weight:500}
@@ -131,7 +133,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 #productCustomWrap[hidden]{display:none!important}
 
 
-/* V9 — pusat cetak laporan Direksi. Tidak memengaruhi perhitungan NIM. */
+/* MODEX V9 Stable Edition — pusat cetak laporan Direksi. */
 .print-center{position:fixed;inset:0;z-index:180;background:rgba(5,20,39,.63);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px)}
 .print-center[hidden]{display:none!important}
 .print-dialog{background:linear-gradient(160deg,#fff,#f6faff);border:1px solid #d4e4f0;border-radius:20px;box-shadow:0 24px 85px rgba(0,22,45,.3);width:min(670px,100%);max-height:min(94vh,790px);overflow-y:auto;color:#16324c}
@@ -258,7 +260,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
         <strong>Excel MODEX</strong>
         <span>INPUT &amp; NIM-kpeg 240</span>
         <div class="stamp-line"></div>
-        <small>Versi 8 · Pilihan produk &amp; KPEG PLUS EIR · November 2026</small>
+        <small>MODEX V9 Stable Edition · KPEG PLUS EIR · Desember 2026</small>
       </div>
     </section>
 
@@ -303,7 +305,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
         <section class="input-section">
           <div class="section-heading"><span class="section-num">B</span><h3>Struktur kredit</h3></div>
           <div class="fields">
-            <label class="field field-wide"><span>Plafon pinjaman <em>Rp</em></span><input id="principal" data-field="principal" type="number" min="1" step="1000000" inputmode="numeric"><small id="principalHint" class="input-hint"></small></label>
+            <label class="field field-wide"><span>Plafon pinjaman <em>Rp</em></span><input id="principal" data-field="principal" type="number" min="1" max="10000000000000" step="1000000" inputmode="numeric"><small id="principalHint" class="input-hint"></small></label>
             <div class="two-fields">
               <label class="field"><span>Tenor <em>bulan</em></span><input id="tenor" data-field="tenor" type="number" min="1" max="240" step="1"></label>
               <label class="field" id="flatInterestWrap"><span>Bunga flat <em>% / bulan</em></span><input id="flatMonthlyPct" data-field="flatMonthlyPct" type="number" min="0" max="100" step="0.01"></label>
@@ -417,7 +419,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
           <section class="panel audit-panel"><div class="panel-head"><div><p>KETERBUKAAN RUMUS</p><h3>Metodologi simulasi</h3></div></div><div class="method-list"><div><strong>1. Bunga kredit sesuai jenis produk</strong><p><b>Kredit Pegawai reguler:</b> bunga flat dikonversi ke anuitas dengan angsuran Rp100. <b>KPEG PLUS:</b> bunga EIR nominal per tahun dibagi 12 atas baki debet awal; angsuran aktif/pensiun berbeda sesuai tanggal efektif pensiun.</p></div><div><strong>2. Jadwal angsuran dan rekonsiliasi</strong><p><b>Reguler:</b> konversi flat→EIR dari angsuran Rp100. <b>KPEG PLUS:</b> suku bunga EIR langsung dari input, bunga bulanan dibulatkan ke Rupiah, dan angsuran dua fase dapat diinput berdasarkan jadwal inti. Selisih kecil pada bunga terakhir ditampilkan di audit.</p></div><div><strong>3. Dana, fee dan diskon</strong><p>COF = saldo awal × COF tahunan × 30/365 (atau 1/12). Fee penagihan memakai % dari angsuran atau nominal tetap. <b>KPEG PLUS</b> memakai tarif sebelum pensiun untuk angsuran sebelum tanggal efektif pensiun, lalu tarif setelah pensiun mulai angsuran pada/sesudah tanggal itu. Provisi dan administrasi dialokasikan sekali sepanjang tenor.</p></div><div><strong>4. Biaya tambahan &amp; NIM internal</strong><p>Biaya sekali bayar dialokasikan selama tenor; biaya bulanan × tenor; biaya tahunan × tenor/12. Margin kontribusi tertimbang = total kontribusi bersih × 12 / total saldo awal bulanan × 100%.</p></div></div></section></div>
           <div class="method-note"><strong>Perhatian:</strong> Margin kontribusi perorangan ini merupakan alat pricing/kajian internal, bukan rasio NIM resmi laporan keuangan BPR. Pembebanan provisi, administrasi, fee dan biaya langsung dalam laporan akuntansi perlu mengikuti kebijakan serta metode suku bunga efektif yang berlaku. Pastikan seluruh diskon benar-benar merupakan pengurang pendapatan atau beban bank sebelum penilaian kredit.</div>
         </section>
-        <footer class="footer"><span>PT. BPR MODERN EXPRESS · KALKULATOR NIM PERORANGAN</span><span>Simulasi internal • Berjalan pada perangkat ini</span></footer>
+        <footer class="footer"><span>PT. BPR MODERN EXPRESS · MODEX V9 STABLE EDITION</span><span>Kalkulator NIM KPEG PLUS • Berjalan pada perangkat ini</span></footer>
       </div>
     </div>
   </main>
@@ -447,8 +449,9 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
   </div>
   <div id="printArea" class="print-area"></div>
   <script>
-/* Kalkulator NIM Perorangan MODEX — mesin matematika murni, tanpa dependensi. */
+/* MODEX V9 Stable Edition — kalkulator NIM perorangan, tanpa dependensi. */
 (function (root, factory) {
+  root.MODEX_APP_VERSION = 'MODEX V9 Stable Edition';
   const value = factory();
   if (typeof module === 'object' && module.exports) module.exports = value;
   else root.NIMEngine = value;
@@ -465,11 +468,14 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     plusEirAnnualPct: 13.5, plusPaymentActive: '', plusPaymentPension: '', plusRounding: 'reference',
     retirementDate: '', pensionCollectionMode: 'percent', pensionCollectionPct: '', pensionCollectionNominal: '',
     cofBasis: '30/365', minimumMarginPct: 3,
-    startingDate: '2026-11-12',
+    get startingDate() { return todayLocalISO(); },
     extraCosts: []
   });
 
-  function number(x) { const n = Number(x); return Number.isFinite(n) ? n : NaN; }
+  function number(x) {
+    if (x === null || x === undefined || (typeof x === 'string' && x.trim() === '')) return NaN;
+    const n = Number(x); return Number.isFinite(n) ? n : NaN;
+  }
   function finiteNonnegative(x, label) {
     const n = number(x);
     if (!Number.isFinite(n) || n < 0) throw new Error(label + ' harus berupa angka ≥ 0.');
@@ -495,9 +501,17 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
   function roundNearZero(x) { return Math.abs(x) < 1e-7 ? 0 : x; }
   function safeDivide(a, b) { return b > 0 ? a / b : 0; }
   function daysInMonth(d) { return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); }
+  function todayLocalISO() {
+    const today = new Date();
+    return [today.getFullYear(), today.getMonth() + 1, today.getDate()]
+      .map((part, index) => String(part).padStart(index === 0 ? 4 : 2, '0')).join('-');
+  }
   function plusMonths(iso, months) {
-    const d = /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? new Date(iso + 'T12:00:00') : new Date('2026-11-12T12:00:00');
+    const start = /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso : todayLocalISO();
+    const d = new Date(start + 'T12:00:00');
     if (Number.isNaN(d.valueOf())) throw new Error('Tanggal mulai tidak valid.');
+    const [year, month, day] = start.split('-').map(Number);
+    if (d.getFullYear() !== year || d.getMonth() + 1 !== month || d.getDate() !== day) throw new Error('Tanggal mulai tidak valid.');
     const target = new Date(d.getFullYear(), d.getMonth() + months, 1, 12);
     target.setDate(Math.min(d.getDate(), daysInMonth(target)));
     return target.getFullYear() + '-' + String(target.getMonth() + 1).padStart(2, '0') + '-' + String(target.getDate()).padStart(2, '0');
@@ -505,9 +519,12 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
   function isKpegPlus(product){ return /(?:\bKPEG\s*(?:PLUS|\+)\b|\bPEGAWAI\s*PLUS\b)/i.test(String(product||'')); }
   function calculate(raw) {
     const data = { ...SOURCE_DEFAULTS, ...(raw || {}) };
+    if (!data.startingDate) data.startingDate = todayLocalISO();
     const principal = finiteNonnegative(data.principal, 'Plafon');
     const tenor = number(data.tenor);
     if (principal <= 0) throw new Error('Plafon kredit harus lebih dari Rp0.');
+    if (!Number.isSafeInteger(principal)) throw new Error('Plafon harus berupa Rupiah bulat yang aman dihitung.');
+    if (principal > 10_000_000_000_000) throw new Error('Plafon maksimum MODEX V9 adalah Rp10.000.000.000.000 untuk menjaga presisi perhitungan dan Excel.');
     if (!Number.isInteger(tenor) || tenor < 1 || tenor > 240) throw new Error('Tenor harus 1–240 bulan.');
     const flatMonthlyPct = finiteNonnegative(data.flatMonthlyPct, 'Bunga flat bulanan');
     const cofAnnualPct = finiteNonnegative(data.cofAnnualPct, 'Bunga antar kantor/COF');
@@ -523,12 +540,15 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     const collectionPct = finiteNonnegative(data.collectionPct, 'Fee penagihan (%)');
     const collectionNominal = finiteNonnegative(data.collectionNominal, 'Fee penagihan (Rp)');
     const minimumMarginPct = finiteNonnegative(data.minimumMarginPct, 'Batas margin');
+    if (provisionPct > 100 || minimumMarginPct > 100) throw new Error('Provisi dan batas margin tidak boleh lebih dari 100%.');
     if (!['percent','nominal'].includes(data.collectionMode)) throw new Error('Jenis fee penagihan tidak valid.');
+    if (data.collectionMode === 'percent' && collectionPct > 100) throw new Error('Fee penagihan tidak boleh lebih dari 100% angsuran.');
     const isPlus = isKpegPlus(data.product);
     const plusAnnual = isPlus ? finiteNonnegative(data.plusEirAnnualPct, 'Suku bunga EIR KPEG PLUS') : 0;
     if(isPlus && plusAnnual>100) throw new Error('Suku bunga efektif tahunan KPEG PLUS tidak boleh lebih dari 100%.');
     if(isPlus && !['reference','100'].includes(data.plusRounding)) throw new Error('Pilihan pembulatan KPEG PLUS tidak valid.');
     if(isPlus && !/^\d{4}-\d{2}-\d{2}$/.test(data.retirementDate||'')) throw new Error('KPEG PLUS: masukkan tanggal efektif pensiun (boleh setelah jatuh tempo kredit).');
+    if(isPlus) plusMonths(data.retirementDate, 0);
     if(isPlus && !['percent','nominal'].includes(data.pensionCollectionMode)) throw new Error('Metode fee setelah pensiun tidak valid.');
     const lastDue = plusMonths(data.startingDate,tenor);
     const pensionMonthsExpected=isPlus && data.retirementDate<=lastDue;
@@ -560,7 +580,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     const regularInstallment = Math.max(regularNearest,minimumAmortizingInstallment);
     // KPEG PLUS memakai EIR input langsung, bukan estimasi EIR hasil konversi flat.
     // Ketika dua fase memiliki angsuran berbeda, nilai angsuran dapat dimasukkan sesuai jadwal referensi.
-    const effectiveMonthly = isPlus ? plusAnnual / 1200 : solveMonthlyRate(principal,regularInstallment,tenor);
+     const effectiveMonthly = isPlus ? plusAnnual / 1200 : flatMonthlyPct === 0 ? 0 : solveMonthlyRate(principal,regularInstallment,tenor);
     const activeMonths = isPlus ? Array.from({length:tenor},(_,i)=>plusMonths(data.startingDate,i+1)).filter(d=>d<data.retirementDate).length : tenor;
     const pensionMonths = tenor-activeMonths;
     const roundPayment = n=>Math.round(n/roundingIncrement)*roundingIncrement;
@@ -647,6 +667,26 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
       minNet = Math.min(minNet, net);
       opening = closing;
     }
+    // Presentation amounts use whole Rupiah. Put cumulative display rounding in
+    // the last principal row so displayed principal still equals the plafon.
+    const wholeRupiah = value => Math.sign(value) * Math.floor(Math.abs(value) + 0.5);
+    let displayedBalance = principal, displayedPrincipalPaid = 0;
+    schedule.forEach((row, index) => {
+      const last = index === schedule.length - 1;
+      row.openingDisplay = displayedBalance;
+      row.principalDisplay = last
+        ? principal - displayedPrincipalPaid
+        : Math.min(displayedBalance, Math.max(0, Math.floor(row.principal + 0.5)));
+      row.interestDisplay = wholeRupiah(row.interest);
+      row.paymentDisplay = last
+        ? row.principalDisplay + row.interestDisplay
+        : wholeRupiah(row.payment);
+      row.interestDisplay = row.paymentDisplay - row.principalDisplay;
+      row.closingDisplay = last ? 0 : displayedBalance - row.principalDisplay;
+      displayedPrincipalPaid += row.principalDisplay;
+      displayedBalance = row.closingDisplay;
+    });
+    const displayPaymentAdjustment = schedule.at(-1).paymentDisplay - wholeRupiah(schedule.at(-1).payment);
     // Sesuai sheet referensi: tahunan = 12 x jumlah pendapatan bersih / jumlah saldo awal bulanan.
     const yearExposure = totals.openingBalances / 12;
     const grossMarginPct = safeDivide(totals.interest - totals.cof, yearExposure) * 100;
@@ -662,16 +702,18 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     if(!isPlus && installment !== regularNearest) warnings.push('Angsuran dibulatkan ke atas Rp100 untuk memastikan pokok dapat dilunasi tanpa bunga efektif negatif.');
     if(isPlus && lastInterestAdjustment!==0) warnings.push('Jadwal KPEG PLUS: bunga bulan terakhir disesuaikan '+Math.round(lastInterestAdjustment)+' Rupiah agar angsuran dua fase dan saldo akhir sesuai referensi; bunga final tidak persis saldo × EIR.');
     if(isPlus && lastPaymentAdjustment!==0) warnings.push('Jadwal KPEG PLUS: angsuran terakhir disesuaikan '+Math.round(lastPaymentAdjustment)+' Rupiah untuk memastikan saldo akhir nol.');
+    if(displayPaymentAdjustment!==0) warnings.push('Tampilan Rupiah utuh: penyesuaian pembulatan pada angsuran terakhir sebesar '+displayPaymentAdjustment+' Rupiah agar jumlah pokok yang ditampilkan sama dengan plafon; nilai kalkulasi tetap mempertahankan presisi penuh.');
     if(isPlus && !totals.monthsAfter) warnings.push('KPEG PLUS: tanggal pensiun berada setelah angsuran terakhir. Seluruh tenor masih menggunakan fee sebelum pensiun.');
-    return {
+     const netTolerance = Math.max(0.01, principal * Number.EPSILON * tenor * 16);
+     return {
       source: 'KALKULATOR_NIM_MODEX.xlsx / INPUT dan NIM-kpeg 240', data, extras, warnings,
       installment, installmentRaw, roundingIncrement, roundingAdjustment, effectiveMonthlyPct: effectiveMonthly * 100, effectiveNominalAnnualPct: effectiveMonthly * 1200,
       plusActive,plusPension,lastInterestAdjustment,lastPaymentAdjustment,interestMethod:isPlus?'EIR KPEG PLUS dua fase':'Flat ke EIR anuitas',
       flatInterestTotal, grossProvision, administrationNominal, grossFees, feesAfterDiscount, discountedFees, insuranceCost, extraTotal,
       yearExposure, grossMarginPct, beforeDiscountPct, netMarginPct, simpleMonthlyPct, isKpegPlus:isPlus,
       decision: netMarginPct >= minimumMarginPct ? 'MEMENUHI BATAS INTERNAL' : 'DI BAWAH BATAS INTERNAL',
-      totals, schedule, reconciliation: { originalPrincipal: principal, endingBalance: schedule[schedule.length-1].closing, principalDifference: totals.principal - principal,
-        netDifference: totals.interest + totals.grossFees - totals.cof - totals.collection - totals.discountedFees - totals.insurance - totals.extras - totals.net }
+       totals, schedule, reconciliation: { originalPrincipal: principal, endingBalance: schedule[schedule.length-1].closing, principalDifference: totals.principal - principal, displayedPrincipalDifference: displayedPrincipalPaid - principal, displayPaymentAdjustment, netTolerance,
+         netDifference: totals.interest + totals.grossFees - totals.cof - totals.collection - totals.discountedFees - totals.insurance - totals.extras - totals.net }
     };
   }
   return { SOURCE_DEFAULTS, calculate, solveMonthlyRate, paymentFromRate, plusMonths, isKpegPlus };
@@ -679,7 +721,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 
 </script>
   <script>
-/* MODEX XLSX Export — OOXML + ZIP (store), murni JavaScript; bekerja offline. */
+/* MODEX V9 Stable Edition XLSX — OOXML + ZIP store, lokal, tanpa dependensi atau internet. */
 (function(root, factory){
   const out = factory();
   if(typeof module==='object' && module.exports) module.exports=out;
@@ -692,7 +734,7 @@ const NR='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const F={plain:0,title:1,subtitle:2,section:3,header:4,label:5,text:6,num:7,pct:8,date:9,hero:10,positive:11,negative:12,input:13,totalLabel:14,totalNum:15,totalPct:16,note:17,lightLabel:18,lightNum:19,pass:20,fail:21,metricLabel:22,badPct:23};
 const numFmt='#,##0;[Red](#,##0);"-"';
 const pctFmt='0.00%;[Red](0.00%);"-"';
-function esc(x){return String(x??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));}
+function esc(x){return String(x??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));}
 function colName(n){let s='';for(;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s;}
 function serial(iso){const parts=String(iso).split('-').map(Number);return (Date.UTC(parts[0],parts[1]-1,parts[2])-Date.UTC(1899,11,30))/86400000;}
 function unit(v){return Number.isFinite(v)?v:0;}
@@ -707,14 +749,12 @@ function simpleRow(sh,row,label,value,kind='text'){merge(sh,row,1,4,label,F.labe
 function asPct(v){return unit(v)/100;}
 function reportSummary(r,linkSchedule){
   const s=sheet('Ringkasan NIM',[22,19,18,19,18,18,18,18]);
-  heading(s,'PT. BPR MODERN EXPRESS  |  KALKULATOR NIM PERORANGAN','LAPORAN SIMULASI INTERNAL  •  Semua nilai uang dalam Rupiah (Rp)  •  Bukan NIM resmi laporan keuangan',8);
+  heading(s,'PT. BPR MODERN EXPRESS  |  MODEX V9 STABLE EDITION','KALKULATOR NIM KPEG PLUS  •  Simulasi internal  •  Semua nilai uang dalam Rupiah (Rp)',8);
   section(s,4,'RINGKASAN MARGIN & KEPUTUSAN');
   merge(s,5,1,4,'MARGIN KONTRIBUSI BERSIH / TAHUN',F.metricLabel);
-  const totalRow=7+r.schedule.length;
-  if(linkSchedule){
-    set(s,5,5,asPct(r.netMarginPct),r.netMarginPct>=r.data.minimumMarginPct?F.hero:F.badPct,`IFERROR('Jadwal Angsuran'!M${totalRow}*12/'Jadwal Angsuran'!C${totalRow},0)`);
-    s.merged.push('E5:H5');
-  } else merge(s,5,5,8,asPct(r.netMarginPct),r.netMarginPct>=r.data.minimumMarginPct?F.hero:F.badPct);
+  // Keep the KPI self-contained so it remains visible even if a spreadsheet
+  // viewer recalculates formulas differently or opens the summary sheet alone.
+  merge(s,5,5,8,asPct(r.netMarginPct),r.netMarginPct>=r.data.minimumMarginPct?F.hero:F.badPct);
   s.heights.set(5,36);
   merge(s,6,1,4,'Target minimum margin bersih / tahun',F.lightLabel);merge(s,6,5,8,asPct(r.data.minimumMarginPct),F.pct);
   merge(s,7,1,4,'Status kajian',F.lightLabel);merge(s,7,5,8,r.decision,r.netMarginPct>=r.data.minimumMarginPct?F.pass:F.fail);
@@ -761,7 +801,7 @@ function reportSummary(r,linkSchedule){
   section(s,42,'CATATAN ANALISIS');
   merge(s,43,1,8,'Margin internal = akumulasi kontribusi bersih × 12 / jumlah saldo awal seluruh bulan. Hasil simulasi dapat berbeda dari NIM resmi BPR.',F.note);
   merge(s,44,1,8,'Diskon dan subsidi wajib dikonfirmasi penanggungnya; perhitungan ini mengalokasikan biaya secara rata selama tenor, bukan jurnal akuntansi EIR.',F.note);
-  merge(s,45,1,8,r.isKpegPlus?'KPEG PLUS: bunga = baki debet × suku bunga EIR nominal / 12; angsuran dua fase dan penyesuaian akhir diungkapkan.':'Angsuran dibulatkan ke kelipatan Rp100 terdekat sebelum EIR/jadwal dihitung. Angsuran terakhir menutup saldo tepat Rp0.',F.note);
+  merge(s,45,1,8,r.isKpegPlus?'KPEG PLUS: bunga = baki debet × suku bunga EIR nominal / 12; angsuran dua fase dan penyesuaian akhir diungkapkan.':'Angsuran dibulatkan ke kelipatan Rp100 terdekat sebelum EIR/jadwal dihitung. Angsuran terakhir menutup saldo tepat Rp0. Tampilan pokok Rupiah utuh merekonsiliasi sisa pembulatan di baris terakhir.',F.note);
   [43,44,45].forEach(x=>s.heights.set(x,28));s.freeze=4;
   return s;
 }
@@ -769,14 +809,14 @@ function reportSchedule(r,onlyYear){
   const selected=r.schedule.filter(x=>onlyYear==='all'||Math.ceil(x.month/12)===Number(onlyYear));
   const title=onlyYear==='all'?'SELURUH TENOR':`PERIODE ANGSURAN TAHUN KE-${onlyYear}`;
   const s=sheet('Jadwal Angsuran',[9,17,18,18,18,19,18,18,20,19,18,18,21,19,16,17]);
-  heading(s,'JADWAL ANGSURAN & KONTRIBUSI NIM','PT. BPR MODERN EXPRESS  •  '+title+'  •  Nilai uang Rp  •  Seluruh angka menggunakan presisi perhitungan',15);
+  heading(s,'JADWAL ANGSURAN & KONTRIBUSI NIM','MODEX V9 STABLE EDITION  •  '+title+'  •  Nilai uang ditampilkan dalam Rupiah utuh',15);
   merge(s,4,1,16,`DEBITUR: ${r.data.debtor||'Belum diisi'}    |    CABANG: ${r.data.office||'Belum diisi'}    |    PRODUK: ${r.data.product}    |    TENOR: ${r.data.tenor} bulan`,F.note);
   merge(s,5,1,16,r.isKpegPlus?'KPEG PLUS: bunga saldo awal × EIR tahunan/12; angsuran berubah saat masuk pensiun, saldo akhir Rp0.':'Angsuran kelipatan Rp100 digunakan dalam perhitungan EIR, bunga, pokok, fee, NIM. Bulan terakhir disesuaikan untuk saldo akhir Rp0.',F.note);
   const heads=['Bulan','Tanggal','Saldo awal (Rp)','Pokok (Rp)','Bunga (Rp)','Angsuran (Rp)','COF (Rp)','Fee penagihan (Rp)','Prov & adm bruto (Rp)','Diskon prov & adm (Rp)','Subsidi premi (Rp)','Biaya tambahan (Rp)','Kontribusi bersih (Rp)','Saldo akhir (Rp)','Margin bln / tahun','Fase fee tagihan'];
   heads.forEach((v,i)=>set(s,6,i+1,v,F.header));s.heights.set(6,32);
   selected.forEach((x,i)=>{
     const row=7+i;
-    const vals=[x.month,serial(x.date),x.opening,x.principal,x.interest,x.payment,x.cof,x.collection,x.grossFees,x.discountedFees,x.insurance,x.extras,x.net,x.closing,x.annualizedNetPct/100];
+    const vals=[x.month,serial(x.date),x.openingDisplay,x.principalDisplay,x.interestDisplay,x.paymentDisplay,x.cof,x.collection,x.grossFees,x.discountedFees,x.insurance,x.extras,x.net,x.closingDisplay,x.annualizedNetPct/100];
     vals.push(x.phase);
     vals.forEach((v,c)=>set(s,row,c+1,v,c===15?F.text:c===1?F.date:c===14?F.pct:c===12?(v<0?F.negative:F.positive):c===0?F.lightLabel:F.num));
   });
@@ -785,28 +825,31 @@ function reportSchedule(r,onlyYear){
   set(s,totalRow,1,'TOTAL',F.totalLabel);s.merged.push(`A${totalRow}:B${totalRow}`);
   for(let c=3;c<=13;c++){
     let v=0;
-    if(c===3) v=selected.reduce((acc,x)=>acc+x.opening,0);
+    if(c===3) v=selected.reduce((acc,x)=>acc+x.openingDisplay,0);
+    else if(c===4) v=selected.reduce((acc,x)=>acc+x.principalDisplay,0);
+    else if(c===5) v=selected.reduce((acc,x)=>acc+x.interestDisplay,0);
+    else if(c===6) v=selected.reduce((acc,x)=>acc+x.paymentDisplay,0);
     else {
       const fields=['','','opening','principal','interest','payment','cof','collection','grossFees','discountedFees','insurance','extras','net'];
       v=selected.reduce((acc,x)=>acc+x[fields[c]],0);
     }
     set(s,totalRow,c,v,F.totalNum,`SUM(${colName(c)}7:${colName(c)}${endRow})`);
   }
-  set(s,totalRow,14,selected.length?selected[selected.length-1].closing:0,F.totalNum);
+  set(s,totalRow,14,selected.length?selected[selected.length-1].closingDisplay:0,F.totalNum);
   set(s,totalRow,16,'TOTAL',F.totalLabel);
-  const openingSum=selected.reduce((a,x)=>a+x.opening,0),netSum=selected.reduce((a,x)=>a+x.net,0);
+  const openingSum=selected.reduce((a,x)=>a+x.openingDisplay,0),netSum=selected.reduce((a,x)=>a+x.net,0);
   set(s,totalRow,15,openingSum?netSum*12/openingSum:0,F.totalPct,`IFERROR(M${totalRow}*12/C${totalRow},0)`);
   s.heights.set(totalRow,29);s.freeze=6;
   s.autoFilter=`A6:P${endRow}`;
   s.cf={ref:`M7:M${endRow}`,type:'negative'};
-  merge(s,totalRow+2,1,16,'CATATAN: Saldo awal pada baris TOTAL dijumlah untuk dasar margin tertimbang, bukan saldo portofolio pada satu tanggal.',F.note);
-  merge(s,totalRow+3,1,16,'Margin ini adalah estimasi pricing internal, bukan rasio NIM resmi berdasarkan laporan keuangan bank.',F.note);
+  merge(s,totalRow+2,1,16,'CATATAN: Angka saldo dan pokok ditampilkan Rupiah utuh; sisa pembulatan tampilan pokok direkonsiliasi pada angsuran terakhir.',F.note);
+  merge(s,totalRow+3,1,16,'Saldo awal pada baris TOTAL dijumlah untuk dasar margin tertimbang; margin ini bukan rasio NIM resmi berdasarkan laporan keuangan bank.',F.note);
   s.heights.set(totalRow+2,25);s.heights.set(totalRow+3,25);
   return s;
 }
 function reportCosts(r){
   const s=sheet('Rincian Biaya',[32,20,24,24,24,24,18,18]);
-  heading(s,'RINCIAN PENDAPATAN, DISKON & BIAYA','PT. BPR MODERN EXPRESS  •  Alokasi analisis selama tenor  •  Dalam Rupiah (Rp)',8);
+  heading(s,'RINCIAN PENDAPATAN, DISKON & BIAYA','MODEX V9 STABLE EDITION  •  Alokasi analisis selama tenor  •  Dalam Rupiah (Rp)',8);
   section(s,4,'PENDAPATAN & POTONGAN');
   const items=[['Provisi bruto',r.grossProvision],['Administrasi bruto',r.administrationNominal],['TOTAL PENDAPATAN BIAYA BRUTO',r.grossFees],['Diskon provisi',-r.data.discountProvision],['Diskon administrasi',-r.data.discountAdministration],['PENDAPATAN BIAYA NETO',r.feesAfterDiscount],['Premi asuransi yang ditanggung bank',-r.insuranceCost],['Total seluruh biaya tambahan',-r.extraTotal]];
   items.forEach(([name,val],i)=>{const isTotal=[2,5].includes(i);merge(s,i+5,1,4,name,isTotal?F.totalLabel:F.label);merge(s,i+5,5,8,val,isTotal?F.totalNum:F.num);s.heights.set(i+5,23);});
@@ -837,13 +880,16 @@ function reportCosts(r){
 }
 function reportAudit(r){
   const s=sheet('Audit & Metode',[36,20,24,24,24,20,18,18]);
-  heading(s,'AUDIT PERHITUNGAN & METODOLOGI','PT. BPR MODERN EXPRESS  •  Rekonsiliasi kalkulator kredit perorangan',8);
+  heading(s,'AUDIT PERHITUNGAN & METODOLOGI','PT. BPR MODERN EXPRESS  •  MODEX V9 STABLE EDITION',8);
   section(s,4,'KONTROL OTOMATIS');
   const tests=[
     ['Pokok seluruh tenor sama dengan plafon',Math.abs(r.reconciliation.principalDifference)<0.01,r.reconciliation.principalDifference],
+    ['Pokok Rupiah utuh yang ditampilkan sama dengan plafon',Math.abs(r.reconciliation.displayedPrincipalDifference)<0.01,r.reconciliation.displayedPrincipalDifference],
     ['Saldo akhir tepat nol',Math.abs(r.reconciliation.endingBalance)<0.01,r.reconciliation.endingBalance],
-    ['Kontribusi bersih sudah direkonsiliasi',Math.abs(r.reconciliation.netDifference)<0.01,r.reconciliation.netDifference],
+    ['Saldo akhir tampilan tepat nol',Math.abs(r.schedule.at(-1).closingDisplay)<0.01,r.schedule.at(-1).closingDisplay],
+     ['Kontribusi bersih sudah direkonsiliasi',Math.abs(r.reconciliation.netDifference)<=r.reconciliation.netTolerance,r.reconciliation.netDifference],
     ['Jumlah angsuran sesuai tenor',r.schedule.length===r.data.tenor,r.schedule.length],
+    ['Pokok + bunga tampilan = angsuran',r.schedule.every(x=>x.principalDisplay+x.interestDisplay===x.paymentDisplay),'Valid'],
     ['Angsuran sesuai pembulatan terpilih',r.isKpegPlus?([r.plusActive,r.plusPension].every(v=>Math.abs(v/r.roundingIncrement-Math.round(v/r.roundingIncrement))<1e-8)):Math.abs(r.installment/100-Math.round(r.installment/100))<1e-8,r.installment],
     ['Provisi bruto tidak diduplikasi',Math.abs(r.totals.grossFees-r.grossFees)<0.01,r.totals.grossFees],
     ['Administrasi sesuai Rp / %',Math.abs(r.grossFees-r.grossProvision-r.administrationNominal)<0.01,r.administrationNominal],
@@ -854,20 +900,24 @@ function reportAudit(r){
   ];
   merge(s,6,1,4,'Pemeriksaan',F.header);set(s,6,5,'Status',F.header);merge(s,6,6,8,'Nilai pembanding (Rp / angka)',F.header);
   tests.forEach(([name,ok,value],i)=>{const row=i+7;merge(s,row,1,4,name,F.text);set(s,row,5,ok?'LULUS':'GAGAL',ok?F.pass:F.fail);merge(s,row,6,8,value,F.num);s.heights.set(row,27);});
-  const done=tests.every(x=>x[1]);merge(s,18,1,4,'STATUS AUDIT KESELURUHAN',F.totalLabel);merge(s,18,5,8,done?`LULUS ${tests.length}/${tests.length}`:'PERLU PEMERIKSAAN',done?F.pass:F.fail);
-  section(s,20,'ASUMSI & METODE');
+  const done=tests.every(x=>x[1]),statusRow=7+tests.length,methodHeading=statusRow+2;
+  merge(s,statusRow,1,4,'STATUS AUDIT KESELURUHAN',F.totalLabel);merge(s,statusRow,5,8,done?`LULUS ${tests.length}/${tests.length}`:'PERLU PEMERIKSAAN',done?F.pass:F.fail);
+  section(s,methodHeading,'ASUMSI & METODE');
   const methodology=[
     r.isKpegPlus?'KPEG PLUS: bunga dihitung dari saldo awal kredit × bunga EIR nominal per tahun / 12, dengan pembulatan bunga tiap bulan ke Rupiah penuh.':'Angsuran dasar = (plafon + plafon × bunga flat bulanan × tenor) / tenor; dibulatkan ke Rp100 terdekat.',
     r.isKpegPlus?'KPEG PLUS: angsuran terpisah masa aktif dan masa pensiun; perubahan mengikuti tanggal pensiun, rekonsiliasi bunga/pay final tercatat di audit.':'Bunga efektif dihitung dari angsuran yang telah dibulatkan Rp100; saldo akhir dilunasi pada tenor terakhir.',
     'COF bulanan = saldo awal × COF tahunan × 30/365 atau 1/12 sesuai pilihan.',
     'Provisi & administrasi bruto dikurangi diskon; dialokasikan selama tenor hanya untuk analisis margin.',
-    'Margin tertimbang / tahun = jumlah kontribusi bersih × 12 / jumlah saldo awal bulanan.',
+     'Margin tertimbang / tahun = jumlah kontribusi bersih × 12 / jumlah saldo awal bulanan.',
+     'Flat 0% menghasilkan bunga 0%; kelebihan pembulatan angsuran mengurangi pokok dan pembayaran akhir, bukan membentuk bunga efektif semu.',
+     'Angka uang ditampilkan dan diekspor ke CSV dalam Rupiah utuh; model menyimpan presisi perhitungan. Rekonsiliasi kontribusi memakai toleransi floating-point terukur.',
     'Biaya tambahan tahunan × tenor / 12; nominal bulanan × tenor; sekali bayar satu kali.',
     'Laporan ini bukan NIM resmi per OJK; pencatatan akuntansi bergantung metode EIR dan kebijakan bank.'
   ];
-  methodology.forEach((x,i)=>{merge(s,21+i,1,8,`${i+1}. ${x}`,F.note);s.heights.set(21+i,29);});
-  section(s,29,'PERINGATAN ANALISIS');
-  (r.warnings.length?r.warnings:['Tidak ada peringatan dari model perhitungan.']).forEach((x,i)=>{merge(s,30+i,1,8,x,F.note);s.heights.set(30+i,29);});
+  methodology.forEach((x,i)=>{const row=methodHeading+1+i;merge(s,row,1,8,`${i+1}. ${x}`,F.note);s.heights.set(row,29);});
+  const warningHeading=methodHeading+1+methodology.length+1;
+   section(s,warningHeading,'PERINGATAN ANALISIS');
+   (r.warnings.length?r.warnings:['Tidak ada peringatan dari model perhitungan.']).forEach((x,i)=>{merge(s,warningHeading+1+i,1,8,x,F.note);s.heights.set(warningHeading+1+i,29);});
   s.freeze=6;return s;
 }
 function stylesXML(){
@@ -906,19 +956,19 @@ function sheetXML(sh){
   const merges=sh.merged.length?`<mergeCells count="${sh.merged.length}">${sh.merged.map(ref=>`<mergeCell ref="${ref}"/>`).join('')}</mergeCells>`:'';
   const filter=sh.autoFilter?`<autoFilter ref="${sh.autoFilter}"/>`:'';
   const conditional=sh.cf?`<conditionalFormatting sqref="${sh.cf.ref}"><cfRule type="cellIs" dxfId="0" priority="1" operator="lessThan"><formula>0</formula></cfRule></conditionalFormatting>`:'';
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${X}"><dimension ref="A1:${colName(sh.widths.length)}${last}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="19"/><cols>${cols}</cols><sheetData>${rowsXml}</sheetData>${merges}${conditional}${filter}<printOptions horizontalCentered="1"/><pageMargins left="0.35" right="0.35" top="0.50" bottom="0.50" header="0.20" footer="0.20"/><pageSetup paperSize="9" orientation="${sh.orientation}" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${X}"><dimension ref="A1:${colName(sh.widths.length)}${last}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="19"/><cols>${cols}</cols><sheetData>${rowsXml}</sheetData>${filter}${merges}${conditional}<printOptions horizontalCentered="1"/><pageMargins left="0.35" right="0.35" top="0.50" bottom="0.50" header="0.20" footer="0.20"/><pageSetup paperSize="9" orientation="${sh.orientation}" fitToWidth="1" fitToHeight="0"/></worksheet>`;
 }
 function makeXmlFiles(sheets){
   const files={};
   const office='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
   files['[Content_Types].xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>`;
   files['_rels/.rels']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${office}/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="${office}/extended-properties" Target="docProps/app.xml"/></Relationships>`;
-  files['xl/workbook.xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${X}" xmlns:r="${NR}"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((sh,i)=>`<sheet name="${esc(sh.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`;
+  files['xl/workbook.xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${X}" xmlns:r="${NR}"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((sh,i)=>`<sheet name="${esc(sh.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" calcMode="auto" fullCalcOnLoad="1"/></workbook>`;
   files['xl/_rels/workbook.xml.rels']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${office}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${office}/styles" Target="styles.xml"/></Relationships>`;
   files['xl/styles.xml']=stylesXML();
   sheets.forEach((sh,i)=>files[`xl/worksheets/sheet${i+1}.xml`]=sheetXML(sh));
-  files['docProps/core.xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:creator>PT. BPR Modern Express</dc:creator><cp:lastModifiedBy>Kalkulator NIM Perorangan</cp:lastModifiedBy><dc:title>Laporan Simulasi NIM Kredit Perorangan</dc:title><dc:description>Simulasi internal, bukan perhitungan NIM resmi laporan keuangan bank.</dc:description></cp:coreProperties>`;
-  files['docProps/app.xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>Kalkulator NIM MODEX</Application><HeadingPairs><vt:vector size="2" baseType="variant"><vt:variant><vt:lpstr>Worksheets</vt:lpstr></vt:variant><vt:variant><vt:i4>${sheets.length}</vt:i4></vt:variant></vt:vector></HeadingPairs><TitlesOfParts><vt:vector size="${sheets.length}" baseType="lpstr">${sheets.map(sh=>`<vt:lpstr>${esc(sh.name)}</vt:lpstr>`).join('')}</vt:vector></TitlesOfParts></Properties>`;
+  files['docProps/core.xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:creator>PT. BPR Modern Express</dc:creator><cp:lastModifiedBy>${esc(globalThis.MODEX_APP_VERSION||'MODEX V9 Stable Edition')}</cp:lastModifiedBy><dc:title>MODEX V9 Stable Edition — Kalkulator NIM KPEG PLUS</dc:title><dc:description>Simulasi internal, bukan perhitungan NIM resmi laporan keuangan bank.</dc:description></cp:coreProperties>`;
+  files['docProps/app.xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>${esc(globalThis.MODEX_APP_VERSION||'MODEX V9 Stable Edition')} — Kalkulator NIM KPEG PLUS</Application><HeadingPairs><vt:vector size="2" baseType="variant"><vt:variant><vt:lpstr>Worksheets</vt:lpstr></vt:variant><vt:variant><vt:i4>${sheets.length}</vt:i4></vt:variant></vt:vector></HeadingPairs><TitlesOfParts><vt:vector size="${sheets.length}" baseType="lpstr">${sheets.map(sh=>`<vt:lpstr>${esc(sh.name)}</vt:lpstr>`).join('')}</vt:vector></TitlesOfParts></Properties>`;
   return files;
 }
 const crcTable=new Uint32Array(256);
@@ -947,7 +997,15 @@ function exportWorkbook(result,mode,year='all'){
   else throw Error('Jenis laporan Excel tidak dikenal.');
   return zipStore(makeXmlFiles(sheets));
 }
-return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit};
+function reportCSV(r){
+  if(!r||!Array.isArray(r.schedule))throw Error('Hitung simulasi terlebih dahulu.');
+  const head=['Bulan','Fase fee','Tanggal','Saldo Awal (Rp)','Pokok (Rp)','Bunga (Rp)','Angsuran (Rp)','COF (Rp)','Fee Penagihan (Rp)','Prov & Adm Bruto (Rp)','Diskon Prov & Adm (Rp)','Subsidi Premi (Rp)','Biaya Tambahan (Rp)','Kontribusi Bersih (Rp)','Saldo Akhir (Rp)'];
+  const wholeRupiah=value=>Math.sign(value)*Math.floor(Math.abs(value)+0.5);
+     const rows=r.schedule.map(x=>[x.month,x.phase,x.date,x.openingDisplay,x.principalDisplay,x.interestDisplay,x.paymentDisplay,wholeRupiah(x.cof),wholeRupiah(x.collection),wholeRupiah(x.grossFees),wholeRupiah(x.discountedFees),wholeRupiah(x.insurance),wholeRupiah(x.extras),wholeRupiah(x.net),x.closingDisplay]);
+  const lines=[head,...rows].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  return '\ufeff'+lines;
+}
+return {exportWorkbook, reportCSV, reportSummary, reportSchedule, reportCosts, reportAudit};
 });
 
 </script>
@@ -955,7 +1013,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
 (function () {
   'use strict';
   const engine = window.NIMEngine;
-  const baseDefaults = structuredClone(engine.SOURCE_DEFAULTS);
+  const baseDefaults = engine.SOURCE_DEFAULTS;
   const STORAGE_KEY = 'modex_nim_personal_v1';
   const numberFields = new Set(['plusEirAnnualPct','plusPaymentActive','plusPaymentPension','pensionCollectionPct','pensionCollectionNominal','principal','tenor','flatMonthlyPct','cofAnnualPct','minimumMarginPct','provisionPct','administration','discountProvision','discountAdministration','insuranceSubsidy','collectionPct','collectionNominal']);
   const formFields = ['plusEirAnnualPct','plusPaymentActive','plusPaymentPension','plusRounding','retirementDate','pensionCollectionMode','pensionCollectionPct','pensionCollectionNominal','debtor','office','product','startingDate','principal','tenor','flatMonthlyPct','cofAnnualPct','provisionPct','administration','administrationMode','discountProvision','discountAdministration','insuranceSubsidy','insuranceBorne','collectionMode','collectionPct','collectionNominal','cofBasis','minimumMarginPct'];
@@ -963,6 +1021,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
   const fmtPct = new Intl.NumberFormat('id-ID', {minimumFractionDigits:2, maximumFractionDigits:2});
   const fmtPrecisePct = new Intl.NumberFormat('id-ID', {maximumFractionDigits:6});
   const fmtDate = new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+  let hasChosenStartDate = false;
   let state = loadState();
   let current = null;
   let activeTab = 'overview';
@@ -1008,11 +1067,27 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
     return obj;
   }
   function loadState() {
-    try { const raw=localStorage.getItem(STORAGE_KEY); if(raw) return snapshotAllowed(JSON.parse(raw)); }
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        const restored = snapshotAllowed(saved);
+        hasChosenStartDate = Boolean(saved.startingDate);
+        if (!hasChosenStartDate) restored.startingDate = baseDefaults.startingDate;
+        return restored;
+      }
+    }
     catch(e) { /* Penyimpanan opsional untuk mode file lokal */ }
     return structuredClone(baseDefaults);
   }
-  function persist() { try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); } catch(e) { /* no-op */ } }
+  function persist() {
+    try {
+      const saved = { ...state };
+      // Tanggal otomatis dihitung ulang saat aplikasi dibuka pada hari berikutnya.
+      if (!hasChosenStartDate) delete saved.startingDate;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch(e) { /* no-op */ }
+  }
   function fillInputs() {
     for (const field of formFields) {
       const el=$(field); if (!el) continue;
@@ -1070,6 +1145,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
     } else {
       state[field]=el.type==='checkbox' ? el.checked : numberFields.has(field) ? (el.value==='' ? (field.startsWith('pensionCollection')||field.startsWith('plusPayment')?'':NaN) : Number(el.value)) : el.value;
     }
+    if (field === 'startingDate') hasChosenStartDate = Boolean(el.value);
     if(['collectionMode','product','pensionCollectionMode'].includes(field)) toggleKpegFields();
     if(field==='collectionMode') { $('collectionPctWrap').hidden=state.collectionMode!=='percent';$('collectionNominalWrap').hidden=state.collectionMode!=='nominal'; }
     if(['administration','administrationMode','principal'].includes(field))renderAdministrationHint();
@@ -1201,18 +1277,21 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
     const shown=r.schedule.filter(row=>year==='all'||Math.ceil(row.month/12)===Number(year));
     const amountClass=n=>n<-.5?'negative':n>.5?'positive':'';
     const date=iso=>fmtDate.format(new Date(iso+'T12:00:00'));
-    $('scheduleBody').innerHTML=shown.map(x=>`<tr><td><strong>${x.month}</strong></td><td><span class="phase-chip ${x.phase==='Pensiun'?'pension':''}">${escapeText(x.phase)}</span></td><td>${date(x.date)}</td><td class="num">${money(x.opening)}</td><td class="num">${money(x.principal)}</td><td class="num">${money(x.interest)}</td><td class="num">${money(x.payment)}</td><td class="num">${money(x.cof)}</td><td class="num">${money(x.collection)}</td><td class="num ${amountClass(x.grossFees-x.discountedFees)}">${money(x.grossFees-x.discountedFees)}</td><td class="num">${money(x.insurance+x.extras)}</td><td class="num ${amountClass(x.net)}">${money(x.net)}</td><td class="num">${money(x.closing)}</td></tr>`).join('');
+    $('scheduleBody').innerHTML=shown.map(x=>`<tr><td><strong>${x.month}</strong></td><td><span class="phase-chip ${x.phase==='Pensiun'?'pension':''}">${escapeText(x.phase)}</span></td><td>${date(x.date)}</td><td class="num">${money(x.openingDisplay)}</td><td class="num">${money(x.principalDisplay)}</td><td class="num">${money(x.interestDisplay)}</td><td class="num">${money(x.paymentDisplay)}</td><td class="num">${money(x.cof)}</td><td class="num">${money(x.collection)}</td><td class="num ${amountClass(x.grossFees-x.discountedFees)}">${money(x.grossFees-x.discountedFees)}</td><td class="num">${money(x.insurance+x.extras)}</td><td class="num ${amountClass(x.net)}">${money(x.net)}</td><td class="num">${money(x.closingDisplay)}</td></tr>`).join('');
     $('rowsLabel').textContent=shown.length+' bulan angsuran ditampilkan';
     $('scheduleMethodLabel').textContent=r.isKpegPlus?('KPEG PLUS: bunga dari saldo awal × EIR '+percent(r.data.plusEirAnnualPct)+' / 12; angsuran '+currency(r.plusActive)+' / '+currency(r.plusPension)+' per fase.'): 'Angsuran dibulatkan ke Rp100 terdekat dalam perhitungan. Komponen lain tampil dalam Rupiah penuh.';
-    const aggregate=k=>shown.reduce((a,x)=>a+x[k],0);
-    const last=shown.length?shown.at(-1).closing:0;
+    const displayField={principal:'principalDisplay',interest:'interestDisplay',payment:'paymentDisplay'};
+    const aggregate=k=>shown.reduce((a,x)=>a+x[displayField[k]||k],0);
+    const last=shown.length?shown.at(-1).closingDisplay:0;
     $('scheduleFoot').innerHTML=`<tr><td colspan="3">TOTAL PILIHAN</td><td class="num">–</td><td class="num">${money(aggregate('principal'))}</td><td class="num">${money(aggregate('interest'))}</td><td class="num">${money(aggregate('payment'))}</td><td class="num">${money(aggregate('cof'))}</td><td class="num">${money(aggregate('collection'))}</td><td class="num">${money(aggregate('grossFees')-aggregate('discountedFees'))}</td><td class="num">${money(aggregate('insurance')+aggregate('extras'))}</td><td class="num">${money(aggregate('net'))}</td><td class="num">${money(last)}</td></tr>`;
   }
   function updateAudit(r) {
     const checks=[
       ['Total pokok = plafon',Math.abs(r.reconciliation.principalDifference)<.01,currency(r.totals.principal)],
+      ['Pokok yang ditampilkan = plafon',Math.abs(r.reconciliation.displayedPrincipalDifference)<.01,currency(r.reconciliation.displayedPrincipalDifference)],
       ['Saldo akhir tenor = Rp0',Math.abs(r.reconciliation.endingBalance)<.01,currency(r.reconciliation.endingBalance)],
-      ['Rekonsiliasi kontribusi bersih',Math.abs(r.reconciliation.netDifference)<.01,currency(r.reconciliation.netDifference)],
+      ['Saldo akhir tampilan = Rp0',Math.abs(r.schedule.at(-1).closingDisplay)<.01,currency(r.schedule.at(-1).closingDisplay)],
+     ['Rekonsiliasi kontribusi bersih',Math.abs(r.reconciliation.netDifference)<=r.reconciliation.netTolerance,currency(r.reconciliation.netDifference)],
       ['Jumlah tenor tepat',r.schedule.length===r.data.tenor,r.schedule.length+' bulan'],
       ['Angsuran sesuai satuan pembulatan',r.isKpegPlus?[r.plusActive,r.plusPension].every(v=>Math.abs(v/r.roundingIncrement-Math.round(v/r.roundingIncrement))<1e-8):Math.abs((r.installment / 100)-Math.round(r.installment / 100))<1e-8,currency(r.installment)],
       ['Angsuran akhir melunasi kredit',Math.abs(r.schedule.at(-1).closing)<.01,currency(r.schedule.at(-1).payment)],
@@ -1246,7 +1325,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
   function exportScenario() {
     const date=new Date().toISOString().slice(0,10);
     const serialized={format:'MODEX_NIM_SIMULASI',version:1,exportedAt:new Date().toISOString(),scenario:state};
-    downloadBlob('Skenario_NIM_MODEX_'+date+'.json',JSON.stringify(serialized,null,2),'application/json;charset=utf-8');toast('Skenario berhasil disimpan sebagai JSON.');
+     downloadBlob('MODEX_V9_Stable_Edition_Skenario_NIM_'+date+'.json',JSON.stringify(serialized,null,2),'application/json;charset=utf-8');toast('Skenario berhasil disimpan sebagai JSON.');
   }
   function exportExcel() {
     if (!current) { toast('Simulasi belum valid. Periksa input terlebih dahulu.'); return; }
@@ -1257,7 +1336,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
       const identity=[current.data.office,current.data.debtor].filter(Boolean).join('_').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,48);
       const kind=mode==='full'?'Laporan_Lengkap':mode==='schedule'?('Jadwal_'+(period==='all'?'Seluruh_Tenor':'Tahun_'+period)):'Ringkasan';
       const suffix=identity?('_'+identity):'';
-      downloadBlob('NIM_MODEX_'+kind+suffix+'.xlsx',bytes,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+       downloadBlob('MODEX_V9_Stable_Edition_'+kind+suffix+'.xlsx',bytes,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       toast('Laporan Excel '+(mode==='full'?'lengkap 4 sheet':mode==='schedule'?'jadwal periode':'ringkasan')+' berhasil diunduh.');
     } catch(e) {
       console.error('Excel export:',e);
@@ -1266,10 +1345,8 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
   }
   function exportCSV() {
     if(!current)return;
-    const r=current;const head=['Bulan','Fase fee','Tanggal','Saldo Awal (Rp)','Pokok (Rp)','Bunga (Rp)','Angsuran (Rp)','COF (Rp)','Fee Penagihan (Rp)','Prov & Adm Bruto (Rp)','Diskon Prov & Adm (Rp)','Subsidi Premi (Rp)','Biaya Tambahan (Rp)','Kontribusi Bersih (Rp)','Saldo Akhir (Rp)'];
-    const data=r.schedule.map(x=>[x.month,x.phase,x.date,x.opening,x.principal,x.interest,x.payment,x.cof,x.collection,x.grossFees,x.discountedFees,x.insurance,x.extras,x.net,x.closing]);
-    const lines=[head,...data].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
-    downloadBlob('Jadwal_NIM_MODEX_'+r.data.tenor+'bulan.csv','\ufeff'+lines,'text/csv;charset=utf-8');toast('Jadwal angsuran berhasil diunduh.');
+     const r=current;
+     downloadBlob('MODEX_V9_Stable_Edition_Jadwal_NIM_'+r.data.tenor+'bulan.csv',window.NIMExcelExport.reportCSV(r),'text/csv;charset=utf-8');toast('Jadwal angsuran berhasil diunduh.');
   }
   function preparePrint(scheduleMode, options={}) {
     if (!current) return;
@@ -1287,7 +1364,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
       <div class="print-header">
         <div class="print-bank">
           <div class="print-mark">ME</div>
-          <div><strong>PT. BPR MODERN EXPRESS</strong><span>ANALISIS MARGIN KREDIT PERORANGAN</span></div>
+          <div><strong>PT. BPR MODERN EXPRESS</strong><span>MODEX V9 STABLE EDITION • ANALISIS MARGIN KREDIT PERORANGAN</span></div>
         </div>
         <div class="print-code"><strong>${scheduleMode?'JADWAL ANGSURAN':'LAPORAN KAJIAN NIM'}</strong><small>Dicetak: ${escapeText(today)}${reportSuffix}</small></div>
       </div>`;
@@ -1319,7 +1396,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
         ['Biaya tambahan lainnya',-t.extras]
       ];
       html = `<div class="report-shell print-summary">${top}
-        <div class="print-doc-title"><div><h2>Ringkasan Kajian Margin Kredit</h2><p>Hasil simulasi otomatis berdasarkan parameter yang dimasukkan</p></div><span class="print-tag">INTERNAL • ESTIMASI</span></div>
+        <div class="print-doc-title"><div><h2>Ringkasan Kajian Margin Kredit</h2><p>MODEX V9 Stable Edition • Hasil simulasi berdasarkan parameter yang dimasukkan</p></div><span class="print-tag">INTERNAL • ESTIMASI</span></div>
         <section class="print-kpis">
           <div class="print-kpi primary"><span class="pk-label">Margin kontribusi bersih / tahun</span><span class="pk-value">${escapeText(percent(r.netMarginPct))}</span><span class="pk-caption">Setelah biaya, fee, dan diskon</span></div>
           <div class="print-kpi"><span class="pk-label">Target minimum internal</span><span class="pk-value">${escapeText(percent(r.data.minimumMarginPct))}</span><span class="pk-caption">Parameter, bukan aturan OJK</span></div>
@@ -1336,13 +1413,13 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
           <p>Margin sebelum diskon <b>${escapeText(percent(r.beforeDiscountPct))}</b>, margin setelah biaya <b>${escapeText(percent(r.netMarginPct))}</b>, dibanding target <b>${escapeText(percent(r.data.minimumMarginPct))}</b>. ${bad?'Hasil margin belum memenuhi ambang internal yang dimasukkan.':'Hasil margin memenuhi ambang internal yang dimasukkan.'} Penilaian kelayakan kredit tetap memerlukan pemeriksaan risiko dan kebijakan bank.</p></section>
         ${r.isKpegPlus?'<p class="print-disclaimer">KPEG PLUS: transisi fee pada '+escapeText(r.data.retirementDate)+'. Pra pensiun '+escapeText(String(r.totals.monthsBefore))+' bulan: '+escapeText(currency(r.totals.collectionBefore))+'; pascapensiun '+escapeText(String(r.totals.monthsAfter))+' bulan: '+escapeText(currency(r.totals.collectionAfter))+'. Nominal berdasarkan tarif yang diinput analis.</p>':''}
         <div class="print-signatures"><div class="sig"><strong>Disiapkan oleh</strong><span>Petugas / Analis Kredit</span></div><div class="sig"><strong>Diperiksa oleh</strong><span>Pejabat pemeriksa</span></div></div>
-        <div class="print-bottom"><span>PT. BPR MODERN EXPRESS • KAJIAN INTERNAL</span><span>Dokumen simulasi • ${escapeText(today)}</span></div>
+        <div class="print-bottom"><span>PT. BPR MODERN EXPRESS • MODEX V9 STABLE EDITION</span><span>Dokumen simulasi • ${escapeText(today)}</span></div>
       </div>`;
     } else {
       const onlyYear=String(options.year||'all');
       const printRows=onlyYear==='all' ? r.schedule : r.schedule.filter(x=>String(x.date).startsWith(onlyYear));
       if(!printRows.length){toast('Tidak ada jadwal untuk periode yang dipilih.');return;}
-      const periodTotals=printRows.reduce((a,x)=>{a.principal+=x.principal;a.interest+=x.interest;a.payment+=x.payment;a.cof+=x.cof;a.collection+=x.collection;a.fees+=x.grossFees-x.discountedFees;a.other+=x.insurance+x.extras;a.net+=x.net;return a;},{principal:0,interest:0,payment:0,cof:0,collection:0,fees:0,other:0,net:0});
+      const periodTotals=printRows.reduce((a,x)=>{a.principal+=x.principalDisplay;a.interest+=x.interestDisplay;a.payment+=x.paymentDisplay;a.cof+=x.cof;a.collection+=x.collection;a.fees+=x.grossFees-x.discountedFees;a.other+=x.insurance+x.extras;a.net+=x.net;return a;},{principal:0,interest:0,payment:0,cof:0,collection:0,fees:0,other:0,net:0});
       const head = ['Ke-','Saldo awal','Pokok','Bunga','Angsuran','COF','Fee','Prov & adm neto','Premi & biaya','Kontribusi','Saldo akhir'];
       html = `<div class="report-shell print-schedule">${top}
         <div class="print-doc-title print-schedule-header"><div><h2>Jadwal Angsuran & Kontribusi NIM</h2><p>Rincian per bulan dan komponen pembentukan margin${r.isKpegPlus?' • Transisi pensiun '+escapeText(r.data.retirementDate):''}</p></div><span class="print-tag">${onlyYear==='all'?escapeText(String(r.data.tenor))+' BULAN':('TAHUN '+escapeText(onlyYear))} • ANUITAS</span></div>
@@ -1353,12 +1430,12 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
           <div class="sm-item"><span>Margin bersih / tahun</span><strong>${escapeText(percent(r.netMarginPct))}</strong></div>
         </div>
         <table class="print-table print-schedule-table"><thead><tr>${head.map(h=>'<th>'+escapeText(h)+'</th>').join('')}</tr></thead><tbody>
-        ${printRows.map(x=>`<tr><td>${x.month}</td><td>${money(x.opening)}</td><td>${money(x.principal)}</td><td>${money(x.interest)}</td><td>${money(x.payment)}</td><td>${money(x.cof)}</td><td>${money(x.collection)}</td><td>${money(x.grossFees-x.discountedFees)}</td><td>${money(x.insurance+x.extras)}</td><td class="${negative(x.net)}">${money(x.net)}</td><td>${money(x.closing)}</td></tr>`).join('')}
-        <tr class="sum-row"><td>${onlyYear==='all'?'TOTAL':'TOTAL PERIODE'}</td><td>–</td><td>${money(periodTotals.principal)}</td><td>${money(periodTotals.interest)}</td><td>${money(periodTotals.payment)}</td><td>${money(periodTotals.cof)}</td><td>${money(periodTotals.collection)}</td><td>${money(periodTotals.fees)}</td><td>${money(periodTotals.other)}</td><td>${money(periodTotals.net)}</td><td>${money(printRows.at(-1).closing)}</td></tr>
+        ${printRows.map(x=>`<tr><td>${x.month}</td><td>${money(x.openingDisplay)}</td><td>${money(x.principalDisplay)}</td><td>${money(x.interestDisplay)}</td><td>${money(x.paymentDisplay)}</td><td>${money(x.cof)}</td><td>${money(x.collection)}</td><td>${money(x.grossFees-x.discountedFees)}</td><td>${money(x.insurance+x.extras)}</td><td class="${negative(x.net)}">${money(x.net)}</td><td>${money(x.closingDisplay)}</td></tr>`).join('')}
+        <tr class="sum-row"><td>${onlyYear==='all'?'TOTAL':'TOTAL PERIODE'}</td><td>–</td><td>${money(periodTotals.principal)}</td><td>${money(periodTotals.interest)}</td><td>${money(periodTotals.payment)}</td><td>${money(periodTotals.cof)}</td><td>${money(periodTotals.collection)}</td><td>${money(periodTotals.fees)}</td><td>${money(periodTotals.other)}</td><td>${money(periodTotals.net)}</td><td>${money(printRows.at(-1).closingDisplay)}</td></tr>
         </tbody></table>
-        <p class="print-schedule-note">${r.isKpegPlus?'KPEG PLUS: fee sebelum pensiun '+escapeText(currency(r.totals.collectionBefore))+'; setelah pensiun '+escapeText(currency(r.totals.collectionAfter))+'; tanggal efektif '+escapeText(r.data.retirementDate)+'. ':''}${r.isKpegPlus?'Angsuran dua fase KPEG PLUS mengikuti metode Rupiah penuh / Rp100 pilihan dan bunga EIR nominal atas saldo awal, dengan rekonsiliasi akhir.':'Angsuran normal dibulatkan ke Rp100 terdekat. Angsuran terakhir menyesuaikan sisa saldo, sehingga baki debet akhir Rp0.'} ${onlyYear==='all'?'':'Tabel hanya memuat tahun ' + escapeText(onlyYear) + '; total adalah subtotal periode tersebut. ' }Nilai ditampilkan dalam Rupiah tanpa desimal.</p>
+        <p class="print-schedule-note">${r.isKpegPlus?'KPEG PLUS: fee sebelum pensiun '+escapeText(currency(r.totals.collectionBefore))+'; setelah pensiun '+escapeText(currency(r.totals.collectionAfter))+'; tanggal efektif '+escapeText(r.data.retirementDate)+'. ':''}${r.isKpegPlus?'Angsuran dua fase KPEG PLUS mengikuti metode Rupiah penuh / Rp100 pilihan dan bunga EIR nominal atas saldo awal, dengan rekonsiliasi akhir.':'Angsuran normal dibulatkan ke Rp100 terdekat. Angsuran terakhir menyesuaikan sisa saldo, sehingga baki debet akhir Rp0.'} ${onlyYear==='all'?'':'Tabel hanya memuat tahun ' + escapeText(onlyYear) + '; total adalah subtotal periode tersebut. ' }Nilai ditampilkan dalam Rupiah tanpa desimal. Pokok tampilan direkonsiliasi ke plafon melalui baris terakhir.</p>
         <div class="print-signatures"><div class="sig"><strong>Disiapkan oleh</strong><span>Petugas / Analis Kredit</span></div><div class="sig"><strong>Diperiksa oleh</strong><span>Pejabat pemeriksa</span></div></div>
-        <div class="print-bottom"><span>PT. BPR MODERN EXPRESS • JADWAL ANGSURAN</span><span>Dicetak: ${escapeText(today)}</span></div>
+        <div class="print-bottom"><span>PT. BPR MODERN EXPRESS • MODEX V9 STABLE EDITION</span><span>Jadwal angsuran • ${escapeText(today)}</span></div>
       </div>`;
     }
     $('printArea').innerHTML = html;
@@ -1390,7 +1467,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
         ['Fee aktif / pensiun',`${currency(r.totals.collectionBefore)} / ${currency(r.totals.collectionAfter)}`]
       ]:[])
     ];
-    const heading='<div class="print-band"></div><div class="print-header"><div class="print-bank"><div class="print-mark">ME</div><div><strong>PT. BPR MODERN EXPRESS</strong><span>AREA BISNIS • KAJIAN MARGIN KREDIT PERORANGAN</span></div></div><div class="print-code"><strong>RAHASIA • INTERNAL</strong><small>Dicetak: '+escapeText(printed)+'</small></div></div>';
+    const heading='<div class="print-band"></div><div class="print-header"><div class="print-bank"><div class="print-mark">ME</div><div><strong>PT. BPR MODERN EXPRESS</strong><span>MODEX V9 STABLE EDITION • AREA BISNIS • KAJIAN MARGIN KREDIT PERORANGAN</span></div></div><div class="print-code"><strong>RAHASIA • INTERNAL</strong><small>Dicetak: '+escapeText(printed)+'</small></div></div>';
     const caution=r.warnings.filter(w=>/diskon|negatif|penyesuaian|selisih|angsur/i.test(w)).slice(0,2);
     const cautionHtml=caution.length?'<p class="director-notes"><b>Catatan kontrol:</b> '+escapeText(caution.join(' '))+'</p>':'';
     const signed=(label,person,placeholder)=>`<div><small>${label}</small><span></span><b>${escapeText(person||placeholder)}</b></div>`;
@@ -1471,6 +1548,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
         if(doc.format!=='MODEX_NIM_SIMULASI'||!doc.scenario)throw Error('Format skenario tidak dikenali.');
         const candidate=snapshotAllowed(doc.scenario);
         engine.calculate(candidate);
+        hasChosenStartDate = Boolean(doc.scenario.startingDate);
         state=candidate;fillInputs();persist();update();toast('Skenario berhasil dimuat.');
       }catch(e){toast('Tidak dapat memuat skenario: '+e.message);}
     };
@@ -1480,7 +1558,17 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
     if(!window.confirm('Muat contoh PDF KPEG PLUS 120 bulan? Parameter simulasi yang sedang digunakan akan diganti.'))return;
     const d=structuredClone(baseDefaults);
     Object.assign(d,{product:'KPEG PLUS M1',principal:301051000,tenor:120,startingDate:'2026-10-21',retirementDate:'2028-12-21',plusEirAnnualPct:13.5,plusPaymentActive:4451137,plusPaymentPension:4649835,plusRounding:'reference',collectionMode:'percent',collectionPct:0,pensionCollectionMode:'percent',pensionCollectionPct:0,discountProvision:0,discountAdministration:0,insuranceSubsidy:0,insuranceBorne:false});
+    hasChosenStartDate = true;
     state=d;fillInputs();persist();update();toast('Contoh jadwal KPEG PLUS 120 bulan dimuat. Ganti tarif fee sesuai ketentuan bank.');
+  }
+  function resetExample() {
+    if (!window.confirm('Kembalikan parameter dan biaya ke contoh dari Excel? Tanggal mulai akan mengikuti tanggal perangkat.')) return;
+    hasChosenStartDate = false;
+    state = structuredClone(baseDefaults);
+    fillInputs();
+    persist();
+    update();
+    toast('Parameter contoh dipulihkan.');
   }
   function initialize(){
     fillInputs();
@@ -1496,7 +1584,7 @@ return {exportWorkbook, reportSummary, reportSchedule, reportCosts, reportAudit}
     $('extraList').addEventListener('change',onCostEdit);
     $('extraList').addEventListener('click',onCostEdit);
     $('btnAddCost').addEventListener('click',addCost);
-    $('btnReset').addEventListener('click',()=>{if(!window.confirm('Kembalikan seluruh parameter dan biaya ke contoh dari Excel?'))return;state=structuredClone(baseDefaults);fillInputs();persist();update();toast('Parameter contoh dipulihkan.');});
+    $('btnReset').addEventListener('click',resetExample);
     document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
     $('yearFilter').addEventListener('change',()=>{if(current)updateSchedule(current);});
     $('btnCSV').addEventListener('click',exportCSV);
