@@ -9,10 +9,12 @@
     ['KREDIT PEGAWAI PLUS METODE 2','Kredit Pegawai Plus — Metode 2 (3G)'],
     ['KREDIT SKEMA 3 (THT)','Kredit Pegawai Plus — Skema 3 (THT)'],
     ['KREDIT USAHA','Kredit Usaha'],
-    ['DEPOSITO ME','Deposito ME']
+    ['DEPOSITO ME','Deposito ME'],
+    ['KREDIT USAHA PRK','Kredit Usaha PRK'],
+    ['KREDIT KENDARAAN BERMOTOR','Kredit Kendaraan Bermotor (KKB)']
   ];
   const PRODUCT_NAME=new Map(PRODUCTS);
-  const NAV_PRODUCT={asn:PRODUCTS[0][0],pension:PRODUCTS[1][0],method1:PRODUCTS[2][0],method2:PRODUCTS[3][0],method3:PRODUCTS[4][0],business:PRODUCTS[5][0],deposito:PRODUCTS[6][0]};
+  const NAV_PRODUCT={asn:PRODUCTS[0][0],pension:PRODUCTS[1][0],method1:PRODUCTS[2][0],method2:PRODUCTS[3][0],method3:PRODUCTS[4][0],business:PRODUCTS[5][0],deposito:PRODUCTS[6][0],prk:PRODUCTS[7][0],vehicle:PRODUCTS[8][0]};
   const ALLOWED=new Set(['open_app','save_simulation','print_summary','print_schedule','download_csv',
     'deposito_open','deposito_simulate','deposito_lead_save','deposito_lead_placed','deposito_lead_lost',
     'deposito_lead_delete','deposito_offer','deposito_export',
@@ -30,7 +32,7 @@
   const isFunding=e=>e.product===PRODUCTS[6][0];
   const categories={all:'Semua AO',lending:'AO Lending',funding:'AO Funding'};
   const explanations={all:'Gabungan aktivitas kredit dan deposito dari seluruh AO.',
-    lending:'Aktivitas pemasaran enam produk kredit saja.',funding:'Aktivitas pemasaran DEPOSITO ME saja.'};
+    lending:'Aktivitas pemasaran delapan produk kredit.',funding:'Aktivitas pemasaran DEPOSITO ME saja.'};
   let activeCategory='all';
   const categoryMatches=e=>activeCategory==='all'||(activeCategory==='funding'?isFunding(e):!isFunding(e));
   const actionsForCategory=()=>Object.entries(ACTION_LABELS).filter(([code])=>activeCategory==='all'||
@@ -77,6 +79,8 @@
       for(const r of data.activities)if(!people.has(r.uid))people.set(r.uid,{fullName:r.fullName||'Petugas',branch:r.branch||'Cabang'});
       for(const c of data.closings)if(!people.has(c.uid))people.set(c.uid,{fullName:c.fullName||'Petugas',branch:c.branch||'Cabang'});
       selectedActivityIds.clear();page=0;render();
+      const coverage=document.getElementById('monitorCoverage');
+      if(coverage)coverage.textContent=data.coverage||'';
     }catch(err){$('monitorDashStatus').textContent='Gagal memuat Firebase: '+err.message;}
   }
   function summarize(list){
@@ -201,7 +205,7 @@
       for(const val of [fmtDate(e.createdAt),person(e).fullName,person(e).branch,ACTION_LABELS[e.action]||e.action,e.reference||'—','—',PRODUCT_NAME.get(e.product)||e.product,'—',money(e.principal),'—','—'])makeTd(tr,val);
       const action=document.createElement('td');action.className='monitor-action-column';
       const btn=document.createElement('button');btn.type='button';btn.className='monitor-delete-btn';btn.dataset.deleteId=e.id;
-      btn.textContent='Hapus';btn.title='Hapus aktivitas ini secara permanen dari Firebase';
+      btn.textContent='Arsipkan';btn.title='Arsipkan aktivitas dan simpan data asli beserta jejak audit';
       action.append(btn);tr.append(action);body.append(tr);
     }
     updateDeleteSelection();
@@ -215,7 +219,7 @@
     const current=new Set(rows.map(x=>x.id));
     pendingDeleteIds=[...new Set(ids)].filter(id=>current.has(id));
     if(!pendingDeleteIds.length)return;
-    $('monitorDeleteDescription').textContent=`Anda akan menghapus ${pendingDeleteIds.length} aktivitas AO secara PERMANEN dari Firestore. Grafik, rekap dan ekspor akan diperbarui. Audit disimpan.`;
+    $('monitorDeleteDescription').textContent=`Anda akan mengarsipkan ${pendingDeleteIds.length} aktivitas AO. Aktivitas tidak lagi dihitung pada grafik, rekap dan ekspor. Data asli dan jejak audit tetap disimpan di Firestore.`;
     $('monitorDeleteReason').value='';$('monitorDeleteError').textContent='';
     $('monitorDeleteDialog').showModal();
   }
@@ -228,7 +232,7 @@
     try{
       await window.SIM_FIREBASE_BRIDGE.deleteActivities(chosen,reason);
       pendingDeleteIds=[];$('monitorDeleteDialog').close();await refreshServer();
-    }catch(err){await refreshServer();$('monitorDeleteError').textContent='Sebagian data mungkin telah dihapus sebelum proses gagal. Periksa ulang: '+err.message;}
+    }catch(err){await refreshServer();$('monitorDeleteError').textContent='Sebagian aktivitas mungkin telah diarsipkan sebelum proses gagal. Periksa daftar terbaru: '+err.message;}
     finally{$('monitorDeleteConfirm').disabled=false;}
   }
   function renderCharts(list){

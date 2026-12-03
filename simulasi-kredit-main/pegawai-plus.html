@@ -91,7 +91,11 @@
 @media(max-width:1100px){.columns{grid-template-columns:1fr 1fr}.kpi .kpi-number{font-size:18px}.stage strong{font-size:17px}}@media(max-width:830px){.topbar-inner{padding:15px 18px;align-items:flex-start;flex-direction:column;gap:13px}.page{padding:18px 14px 42px}.columns{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .kpi-number{font-size:22px}.stage strong{font-size:21px}.panel-body{padding:15px}.panel-heading{padding:13px 15px}.top-actions{width:100%}.top-actions .btn{flex:1}.headline h2{font-size:19px}}@media(max-width:440px){.brand h1{font-size:16px}.top-actions{display:grid;grid-template-columns:repeat(3,1fr)}.top-actions .btn{padding:9px 7px;font-size:11px}.btn .label-long{display:none}.headline h2{font-size:17px}.kpi{padding:13px 12px;min-height:90px}.kpi .kpi-number{font-size:17px;letter-spacing:-.4px}.kpi .kpi-label{font-size:10px}.fields{gap:12px 10px}.field label{font-size:10px}.field input,.field select{font-size:12px;padding:9px}.stage strong{font-size:16px}.stage{padding:11px}.tab{padding:10px 12px;font-size:12px}.result-section{padding:14px}.ratio-area{padding:14px}.method{padding:15px}}
 @media print{@page{size:A4; margin:12mm 10mm}body{background:#fff;color:#142e43;font:10px/1.4 Arial,sans-serif}header,.page,.footer,.no-print{display:none!important}.print-only{display:block}.print-document{padding:0 2px}.print-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #133956;padding-bottom:8px;margin-bottom:11px}.print-top h1{font-size:17px;margin:0}.print-top p{margin:4px 0 0;font-size:10px}.print-ref{text-align:right;font-size:9px}.print-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}.print-kpi{border:1px solid #c9d6df;padding:8px}.print-kpi b{display:block;font-size:10px;color:#4b6276}.print-kpi strong{display:block;font-size:14px;margin-top:6px}.print-tbl{width:100%;border-collapse:collapse;font-size:8px;font-variant-numeric:tabular-nums}.print-tbl th{background:#e7f0f5}.print-tbl th,.print-tbl td{border:1px solid #cdd9e3;padding:4px;text-align:right}.print-tbl th:nth-child(-n+3),.print-tbl td:nth-child(-n+3){text-align:left}.print-tbl thead{display:table-header-group}.print-tbl tr{break-inside:avoid;page-break-inside:avoid}.print-tbl th{font-weight:bold}.print-foot{margin-top:13px;font-size:9px}.print-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:10px;margin-bottom:15px}.print-summary div{padding:5px;background:#f6f9fa}.print-summary b{display:block}.print-sign{margin-top:18px;display:flex;justify-content:space-between;gap:12px}.print-sign span{display:block;border-top:1px solid #b2c1cd;margin-top:50px;min-width:150px;text-align:center}.print-note{border:1px solid #ead5a6;background:#fffaf0;padding:8px;color:#72510d;margin-bottom:10px}}
 
-#plusOtherAjkFields[hidden]{display:none!important}.plus-ajk-choice .hint{line-height:1.5}
+:is(#plusOtherAjkFields,.plus-fee-field)[hidden]{display:none!important}.plus-ajk-choice .hint{line-height:1.5}
+.plus-fee-breakdown{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0}.plus-fee-breakdown[hidden]{display:none!important}
+.plus-fee-breakdown strong{color:inherit}
+.plus-fee-grid>.ux-ajk-note{grid-column:1/-1}
+@media(max-width:480px){.plus-fee-grid>.field{grid-column:1/-1}}
 </style>
 <style>
 html.plus-direct-mode body>.topbar,html.plus-direct-mode body>.page,html.plus-direct-mode body>.footer{display:none!important}
@@ -374,7 +378,7 @@ html{scroll-behavior:smooth}body{background:#f2f6fb!important;color:#1b3553!impo
 <div class="field"><label for="pensionSalary">Gaji pensiun per bulan (Rp)</label><input id="pensionSalary" class="currency" data-key="pensionSalary" data-money type="text" inputmode="numeric" value="4.500.000"></div>
 </div></div></section>
 <section class="panel"><div class="panel-heading"><span class="panel-index">02</span><div><h3>Parameter Kredit & Coverage</h3><p>Tenor, suku bunga, batas angsuran dan transisi pensiun</p></div></div><div class="panel-body"><div class="fields">
-<div class="field"><label for="startDate">Tanggal akad / simulasi</label><input id="startDate" data-key="startDate" type="date" value="2026-10-12"></div><div class="field"><label for="tenor">Jangka waktu kredit (bulan)</label><input id="tenor" data-key="tenor" type="number" min="1" max="360" step="1" value="120"></div>
+<div class="field"><label for="startDate">Tanggal akad / simulasi</label><input id="startDate" data-key="startDate" type="date"></div><div class="field"><label for="tenor">Jangka waktu kredit (bulan)</label><input id="tenor" data-key="tenor" type="number" min="1" max="360" step="1" value="120"></div>
 <div class="field"><label for="interest">Suku bunga efektif / tahun (%)</label><input id="interest" data-key="interest" type="number" min="0" max="99" step="0.01" value="13"></div><div class="field"><label for="buffer">Buffer transisi pensiun (bulan)</label><input id="buffer" data-key="buffer" type="number" min="0" max="36" step="1" value="1"></div>
 <div class="field"><label for="activeCap">Coverage masa aktif (%)</label><input id="activeCap" data-key="activeCap" type="number" min="0" max="100" step="0.01" value="85"></div><div class="field"><label for="pensionCap">Coverage masa pensiun (%)</label><input id="pensionCap" data-key="pensionCap" type="number" min="0" max="100" step="0.01" value="70"></div>
 </div></div></section>
@@ -387,9 +391,17 @@ html{scroll-behavior:smooth}body{background:#f2f6fb!important;color:#1b3553!impo
 <div class="field"><label for="finalMode">Perlakuan angsuran terakhir</label><select id="finalMode" data-key="finalMode"><option value="fixed">Angsuran tetap sampai akhir (wajib)</option></select></div>
 <div class="field"><label for="safetyBuffer">Cadangan pengurang plafon (Rp)</label><input id="safetyBuffer" data-key="safetyBuffer" data-money class="currency" type="text" inputmode="numeric" value="0"></div>
 </div><div class="quick-actions"><button type="button" class="btn btn-soft" id="presetBtn">Isi Contoh Sesuai PDF</button><button type="button" class="btn btn-primary" id="maximumBtn">Hitung Plafon Maksimum</button></div></div></section>
-<section class="panel"><div class="panel-heading"><span class="panel-index">04</span><div><h3>Biaya Kredit, Retensi & Dana Bersih</h3><p id="retentionPolicyText">Retensi aktif mengikuti pilihan produk; retensi pensiun diinput manual dalam jumlah bulan.</p></div></div><div class="panel-body"><div class="fields"><div class="field"><label for="adminPercent">Administrasi (% dari plafon)</label><input id="adminPercent" data-key="adminPercent" type="number" min="0" max="100" step="0.01" value="0"><div class="hint">Nominal otomatis: <strong id="adminCalculated">Rp0</strong></div></div><div class="field"><label for="provision">Provisi (%)</label><input id="provision" data-key="provision" type="number" step="0.01" min="0" max="100" value="0"></div><div class="field full plus-ajk-choice"><label for="ajkType">Pilihan Asuransi Jiwa Kredit (AJK)</label><select id="ajkType" data-key="ajkType"><option value="ajk">AJK CHUBB — premi otomatis</option><option value="ajk_other">AJK LAIN — premi manual</option><option value="none">TANPA AJK</option></select><div class="hint">Premi CHUBB mengikuti tabel tarif referensi berdasarkan usia, tenor dan plafon. Konfirmasi tarif polis sebelum digunakan.</div></div>
+<section class="panel"><div class="panel-heading"><span class="panel-index">04</span><div><h3>Biaya Kredit, Retensi & Dana Bersih</h3><p id="retentionPolicyText">Retensi aktif mengikuti pilihan produk; retensi pensiun diinput manual dalam jumlah bulan.</p></div></div><div class="panel-body"><div class="fields plus-fee-grid">
+<div class="field"><label for="adminMode">Jenis biaya administrasi</label><select id="adminMode" data-key="adminMode"><option value="percent">Persentase dari plafon (%)</option><option value="nominal">Nominal tetap (Rp)</option></select><div class="hint">Potongan administrasi <strong id="adminCalculated">Rp0</strong></div></div>
+<div class="field plus-fee-field" id="plusAdminPercentField"><label for="adminPercent">Administrasi (% dari plafon)</label><input id="adminPercent" data-key="adminPercent" type="number" min="0" max="100" step="0.01" value="0" aria-describedby="adminCalculated"></div>
+<div class="field plus-fee-field" id="plusAdminNominalField" hidden><label for="adminNominal">Administrasi (Rp)</label><input id="adminNominal" data-key="adminNominal" data-money class="currency" type="text" inputmode="numeric" value="0" aria-describedby="adminCalculated" disabled></div>
+<div class="field"><label for="provision">Provisi (%)</label><input id="provision" data-key="provision" type="number" step="0.01" min="0" max="100" value="0"></div>
+<div class="field plus-ajk-choice"><label for="ajkType">Pilihan Asuransi Jiwa Kredit (AJK)</label><select id="ajkType" data-key="ajkType"><option value="ajk">AJK CHUBB — premi otomatis</option><option value="ajk_other">AJK LAIN — premi manual</option><option value="none">TANPA AJK</option></select></div>
 <div class="field full" id="plusOtherAjkFields" hidden><div class="fields"><div class="field"><label for="ajkOtherCompany">Nama perusahaan AJK lain</label><input id="ajkOtherCompany" data-key="ajkOtherCompany" maxlength="100" type="text" placeholder="Nama perusahaan asuransi"></div><div class="field"><label for="ajkOtherPremium">Premi AJK Lain (Rp)</label><input id="ajkOtherPremium" data-key="ajkOtherPremium" data-money class="currency" type="text" inputmode="numeric" value="0"></div></div></div>
-<div class="field full"><label for="insurance">Premi AJK (otomatis / sesuai pilihan)</label><input id="insurance" class="currency" type="text" value="Rp0" readonly style="background:#eaf4f3;color:#123f56;font-weight:750"><div class="hint" id="plusAjkNote">Memeriksa tarif AJK CHUBB...</div></div><div class="field" id="activeRetentionMonthsField"><label for="adpMonths">Retensi Masa Aktif (berdasarkan produk)</label><input id="adpMonths" type="number" value="13" readonly aria-label="Jumlah bulan retensi aktif terhitung otomatis" style="background:#eaf4f3;color:#123f56;font-weight:700"><div class="hint" id="activeRetentionHelp">Metode-2: seluruh masa aktif × angsuran masa aktif. Metode-1: tidak dikenakan retensi aktif.</div></div>
+<div class="field plus-fee-field" id="plusAjkDiscountField"><label for="ajkDiscountPercent">Diskon premi AJK (%)</label><input id="ajkDiscountPercent" data-key="ajkDiscountPercent" type="number" min="0" max="100" step="0.01" value="0" aria-describedby="plusAjkNote"></div>
+<div class="field"><label for="insurance">Premi AJK setelah diskon</label><input id="insurance" class="currency" type="text" value="Rp0" readonly style="background:#eaf4f3;color:#123f56;font-weight:750" aria-describedby="plusAjkBreakdown plusAjkNote"></div>
+<div class="field full"><div class="hint plus-fee-breakdown" id="plusAjkBreakdown"><span>Premi awal <strong id="ajkGrossPremium">—</strong></span><span>Nilai diskon <strong id="ajkDiscountAmount">—</strong></span></div><div class="hint" id="plusAjkNote" aria-live="polite">Memeriksa tarif AJK CHUBB...</div></div>
+<div class="field" id="activeRetentionMonthsField"><label for="adpMonths">Retensi Masa Aktif (berdasarkan produk)</label><input id="adpMonths" type="number" value="13" readonly aria-label="Jumlah bulan retensi aktif terhitung otomatis" style="background:#eaf4f3;color:#123f56;font-weight:700"><div class="hint" id="activeRetentionHelp">Metode-2: seluruh masa aktif × angsuran masa aktif. Metode-1: tidak dikenakan retensi aktif.</div></div>
 <div class="field" id="activeRetentionAmountField"><label for="adpCalculated">Nominal Retensi Masa Aktif (otomatis)</label><input id="adpCalculated" class="currency" type="text" value="Rp0" readonly aria-live="polite" style="background:#eaf4f3;color:#123f56;font-weight:700"><div class="hint" id="adpFormula">Jumlah bulan aktif × angsuran aktif</div></div>
 <div class="field"><label for="pensionRetentionMonths">Retensi Masa Pensiun (jumlah bulan - input manual)</label><input id="pensionRetentionMonths" data-key="pensionRetentionMonths" type="number" step="1" min="0" max="120" value="0"><div class="hint">Contoh: isi 6 = 6 × angsuran pensiun, dihitung sebagai potongan dana.</div></div>
 <div class="field"><label for="pensionRetentionCalculated">Nominal Retensi Masa Pensiun (otomatis)</label><input id="pensionRetentionCalculated" class="currency" type="text" value="Rp0" readonly aria-live="polite" style="background:#eaf4f3;color:#123f56;font-weight:700"><div class="hint" id="pensionRetentionFormula">Jumlah bulan × angsuran pensiun</div></div><div class="field full"><label for="oldLoan">Pelunasan fasilitas lama / potongan lainnya (Rp)</label><input id="oldLoan" data-key="oldLoan" data-money class="currency" type="text" inputmode="numeric" value="0"><div class="hint">Opsional, untuk menghitung dana bersih yang diterima debitur.</div></div></div></div></section>
@@ -432,17 +444,25 @@ html{scroll-behavior:smooth}body{background:#f2f6fb!important;color:#1b3553!impo
   const embedded = window.parent !== window;
   const parentTargetOrigin=window.location.protocol==='file:'?'*':window.location.origin;
   const expectedParentOrigin=window.location.protocol==='file:'?'null':window.location.origin;
-  const initial = {
+  const pdfExample = {
     creditProduct:'method2', debtor:'SIMULASI CONTOH', reference:'SIM-3G-20261012-001',birth:'1970-01-01',retirementAge:58,
     retirementDate:'2028-01-01',autoRetirement:true,salary:7000000,pensionSalary:4500000,
     startDate:'2026-10-12',tenor:120,interest:13,buffer:1,activeCap:85,pensionCap:70,
     loanMode:'maximum',paymentMode:'auto',principal:244744000,increment:1000,
     activeReference:5949276,pensionReference:3149990,finalMode:'fixed',safetyBuffer:0,
-    admin:0,adminPercent:0,provision:0,insurance:0,ajkType:'ajk',ajkOtherCompany:'',ajkOtherPremium:0,pensionRetentionMonths:0,oldLoan:0
+    adminMode:'percent',adminPercent:0,adminNominal:0,provision:0,ajkType:'ajk',ajkOtherCompany:'',ajkOtherPremium:0,ajkDiscountPercent:0,pensionRetentionMonths:0,oldLoan:0
   };
-  const moneyKeys = ['salary','pensionSalary','principal','increment','activeReference','pensionReference','safetyBuffer','admin','insurance','ajkOtherPremium','oldLoan'];
-  const numericKeys = new Set([...moneyKeys,'retirementAge','tenor','interest','buffer','activeCap','pensionCap','provision','adminPercent','pensionRetentionMonths']);
-  let state = {...initial}, current = null, deferredInstall = null, printMode='simulation';
+  function localDate(now=new Date()){
+    const month=String(now.getMonth()+1).padStart(2,'0');
+    const day=String(now.getDate()).padStart(2,'0');
+    return `${now.getFullYear()}-${month}-${day}`;
+  }
+  const newSimulation = (creditProduct=pdfExample.creditProduct)=>({
+    ...pdfExample,creditProduct,startDate:localDate()
+  });
+  const moneyKeys = ['salary','pensionSalary','principal','increment','activeReference','pensionReference','safetyBuffer','adminNominal','ajkOtherPremium','oldLoan'];
+  const numericKeys = new Set([...moneyKeys,'retirementAge','tenor','interest','buffer','activeCap','pensionCap','provision','adminPercent','ajkDiscountPercent','pensionRetentionMonths']);
+  let state = newSimulation(), current = null, deferredInstall = null, printMode='simulation';
   const $=id=>document.getElementById(id);
   const fmt = number => Number.isFinite(number) ? Math.round(number).toLocaleString('id-ID') : '—';
   const rp = number => 'Rp'+fmt(number);
@@ -453,6 +473,7 @@ html{scroll-behavior:smooth}body{background:#f2f6fb!important;color:#1b3553!impo
   const safe = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function parseNum(value) { const v=String(value||'').replace(/[^\d-]/g,''); return Number(v)||0; }
   const clamp = (x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+  const isPercent = value => Number.isFinite(value) && value>=0 && value<=100;
   function dateParts(iso){let m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||''); if(!m)return null;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return Number.isNaN(d.getTime())?null:d;}
   function toIso(date) {return date ? `${date.getUTCFullYear()}-${String(date.getUTCMonth()+1).padStart(2,'0')}-${String(date.getUTCDate()).padStart(2,'0')}` : '';}
   function addMonths(base,num){ const y=base.getUTCFullYear(),m=base.getUTCMonth(),day=base.getUTCDate();const first=new Date(Date.UTC(y,m+num,1));const last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0));return new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),Math.min(day,last.getUTCDate())));}
@@ -482,6 +503,16 @@ html{scroll-behavior:smooth}body{background:#f2f6fb!important;color:#1b3553!impo
     if(!Number.isFinite(rate)||rate<=0) return {available:false,premium:0,label:'Tarif CHUBB belum tersedia untuk usia '+age+' tahun dan tenor '+years+' tahun. Jangan anggap Rp0.'};
     if(!Number.isFinite(principal)||principal<=0) return {available:false,premium:0,label:'Plafon harus lebih besar dari nol untuk menghitung AJK.'};
     return {available:true,premium:Math.round(principal*rate/1000),rate,age,years,label:'AJK CHUBB • usia asuransi '+age+' tahun • tenor tarif '+years+' tahun • rate '+rate+'‰ (tabel referensi 2017; verifikasi tarif terbaru).'};
+  }
+
+  function applyAjkDiscount(quote, discountPercent) {
+    const validDiscount=isPercent(discountPercent);
+    const available=quote.available && validDiscount;
+    const grossPremium=quote.available ? quote.premium : null;
+    const discountAmount=available ? Math.round(grossPremium*discountPercent/100) : null;
+    return {...quote,available,grossPremium,discountPercent,discountAmount,
+      premium:available ? grossPremium-discountAmount : 0,
+      label:validDiscount ? quote.label : 'Diskon premi AJK harus antara 0% dan 100%.'};
   }
 
   const bankRoundingReferences=[{"principal":306122000,"rate":13.5,"n":240,"n1":70,"active":3184930,"pension":4409923,"delta":{"8":1,"159":1}},{"principal":341602000,"rate":13.5,"n":240,"n1":70,"active":3919993,"pension":4409923,"delta":{"1":-1}},{"principal":288653000,"rate":13,"n":180,"n1":70,"active":3184920,"pension":4409894,"delta":{"94":1}}];
@@ -567,16 +598,22 @@ html{scroll-behavior:smooth}body{background:#f2f6fb!important;color:#1b3553!impo
       rows.push({month,date:due,phase,beginning,interest,principalPaid,payment,ending,remark,cap});
       balance=ending;paid+=payment;totalInterest+=interest;totalPrincipal+=principalPaid;
     }
-    const ajkQuote=calculatePlusAjk(src,principal,tenure);
+    const adminMode=src.adminMode==='nominal' ? 'nominal' : 'percent';
+    const adminPercent=Number(src.adminPercent ?? 0);
+    const adminNominal=Number(src.adminNominal ?? 0);
+    const validAdmin=adminMode==='nominal' ? Number.isSafeInteger(adminNominal) && adminNominal>=0 : isPercent(adminPercent);
+    const admin=validAdmin ? (adminMode==='nominal' ? adminNominal : Math.round(principal*adminPercent/100)) : 0;
+    const discountPercent=src.ajkType==='none' ? 0 : Number(src.ajkDiscountPercent ?? 0);
+    const ajkQuote=applyAjkDiscount(calculatePlusAjk(src,principal,tenure),discountPercent);
     const activeRetentionMonths = src.creditProduct==='method1' ? 0 : n1;
-    const fees={admin:Math.round(principal*Math.max(0,Number(src.adminPercent)||0)/100),provision:Math.round(principal*Math.max(0,Number(src.provision)||0)/100),insurance:ajkQuote.premium,adp:Math.round(activePayment*activeRetentionMonths),pensionRetention:Math.round(pensionPayment*Math.max(0,Number(src.pensionRetentionMonths)||0)),oldLoan:Math.max(0,Math.round(Number(src.oldLoan)||0))};
+    const fees={admin,provision:Math.round(principal*Math.max(0,Number(src.provision)||0)/100),insurance:ajkQuote.premium,adp:Math.round(activePayment*activeRetentionMonths),pensionRetention:Math.round(pensionPayment*Math.max(0,Number(src.pensionRetentionMonths)||0)),oldLoan:Math.max(0,Math.round(Number(src.oldLoan)||0))};
     const totalFees=Object.values(fees).reduce((acc,v)=>acc+v,0),net=principal-totalFees;
     const pvPayment=activePayment*f1+pensionPayment*f2;
     const errors=[];
     if(!ajkQuote.available)errors.push(ajkQuote.label);
     if(src.salary<0||src.pensionSalary<0||src.principal<0)errors.push('Pendapatan dan nominal kredit tidak boleh negatif.');
     if(src.activeCap>100||src.pensionCap>100||src.activeCap<0||src.pensionCap<0) errors.push('Coverage harus berada di antara 0% sampai 100%.');
-    if(!Number.isFinite(Number(src.adminPercent))||Number(src.adminPercent)<0||Number(src.adminPercent)>100) errors.push('Administrasi harus berupa persentase 0–100% dari plafon.');
+    if(!validAdmin) errors.push(adminMode==='nominal' ? 'Nominal administrasi harus berupa Rupiah bulat dan tidak boleh negatif.' : 'Administrasi harus berupa persentase 0–100% dari plafon.');
     const warnings=[];
     if(n1===0)warnings.push('Tidak terdapat bulan angsuran fase aktif. Periksa tanggal pensiun, akad, atau buffer transisi.');
     if(n2===0)warnings.push('Tidak terdapat bulan angsuran fase pensiun pada tenor yang dipilih.');
@@ -595,7 +632,7 @@ html{scroll-behavior:smooth}body{background:#f2f6fb!important;color:#1b3553!impo
     
     if(Math.abs(pvPayment-principal)>2&&src.paymentMode==='reference')warnings.push('Angsuran referensi tidak persis setara dengan plafon menurut rumus PV anuitas; perlu rekonsiliasi pembulatan.');
     const good=!warnings.some(w=>/melebihi|melampaui|lebih tinggi|sisa pokok|negatif|tidak persis|kelebihan bayar|kelebihan pembayaran/i.test(w))&&errors.length===0&&Math.abs(balance)<=1&&!earlyPayoff;
-    return {errors,warnings,good,tenure,n1,n2,activeRetentionMonths,cap1,cap2,principal,maxLoan,theoretical,activePayment,pensionPayment,rows,balance,paid,totalInterest,totalPrincipal,fees,ajkQuote,totalFees,net,r,pvPayment,start,retire,birth,maxActualOver,lastRoundingAdjustment};
+    return {errors,warnings,good,tenure,n1,n2,activeRetentionMonths,cap1,cap2,principal,maxLoan,theoretical,activePayment,pensionPayment,rows,balance,paid,totalInterest,totalPrincipal,fees,adminMode,adminPercent:adminMode==='percent'?adminPercent:0,validAdmin,ajkQuote,totalFees,net,r,pvPayment,start,retire,birth,maxActualOver,lastRoundingAdjustment};
   }
   function setText(id,content){const el=$(id);if(el)el.textContent=content;}
   function meter(id,ratio){ const el=$(id);el.style.width=clamp(ratio,0,100)+'%';el.classList.toggle('is-over',ratio>100.001);}
@@ -659,13 +696,29 @@ function setupAutoPlafonPanel(){
     setText('productRule',isM1?'Metode-1: tidak ada biaya retensi masa aktif (Rp0). Retensi pensiun tetap dapat diisi manual.':'Metode-2: biaya retensi aktif otomatis = bulan angsuran aktif × angsuran aktif. Retensi pensiun tetap manual.');
     setText('retentionPolicyText',isM1?'Metode-1: retensi masa aktif tidak dikenakan; retensi pensiun tetap manual.':'Metode-2: retensi aktif otomatis seluruh masa aktif; retensi pensiun manual.');
     setText('activeRetentionHelp',isM1?'Metode-1 tidak dikenakan retensi masa aktif. Nilai otomatis Rp0.':'Metode-2 otomatis: total bulan aktif × angsuran aktif.');
+    const nominalAdmin=state.adminMode==='nominal';
+    $('plusAdminPercentField').hidden=nominalAdmin;
+    $('adminPercent').disabled=nominalAdmin;
+    $('plusAdminNominalField').hidden=!nominalAdmin;
+    $('adminNominal').disabled=!nominalAdmin;
+    setText('adminCalculated',m.validAdmin ? rp(m.fees.admin) : '—');
+    const usesAjk=state.ajkType!=='none';
     $('plusOtherAjkFields').hidden=state.ajkType!=='ajk_other';
-    if(m.ajkQuote){
-      $('insurance').value=m.ajkQuote.available?rp(m.fees.insurance):'Belum tersedia';
-      $('plusAjkNote').textContent=m.ajkQuote.label;
-      $('plusAjkNote').style.color=m.ajkQuote.available?'#52788b':'#b72c41';
+    $('plusAjkDiscountField').hidden=!usesAjk;
+    $('ajkDiscountPercent').disabled=!usesAjk;
+    $('plusAjkBreakdown').hidden=!usesAjk;
+    const ajk=m.ajkQuote;
+    $('insurance').value=ajk?.available ? rp(m.fees.insurance) : 'Belum tersedia';
+    setText('ajkGrossPremium',Number.isFinite(ajk?.grossPremium) ? rp(ajk.grossPremium) : '—');
+    setText('ajkDiscountAmount',Number.isFinite(ajk?.discountAmount) ? rp(ajk.discountAmount) : '—');
+    $('plusAjkNote').textContent=ajk?.label ?? 'Lengkapi data simulasi untuk menghitung premi AJK.';
+    $('plusAjkNote').style.color=ajk?.available?'#52788b':'#b72c41';
+    if(m.errors.length){
+      for(const id of ['kpiNet','adminText','insuranceText','feesText','netText']) setText(id,'—');
+      if(embedded)window.parent.postMessage({channel:'SIM_PLUS',event:'invalid',errors:m.errors},parentTargetOrigin);
+      $('notices').innerHTML=m.errors.map(t=>`<div class="notice bad"><span class="symbol">!</span><span>${safe(t)}</span></div>`).join('');
+      return;
     }
-    if(m.errors.length){if(embedded)window.parent.postMessage({channel:'SIM_PLUS',event:'invalid'},parentTargetOrigin);$('notices').innerHTML=m.errors.map(t=>`<div class="notice bad"><span class="symbol">!</span><span>${safe(t)}</span></div>`).join('');return;}
     $('retirementDate').disabled=!!state.autoRetirement;
     $('principal').disabled=state.loanMode==='maximum';
     $('activeReference').disabled=state.paymentMode!=='reference';
@@ -676,7 +729,6 @@ function setupAutoPlafonPanel(){
     if($('autoActiveView')) $('autoActiveView').value=rp(m.activePayment);
     if($('autoPensionView')) $('autoPensionView').value=rp(m.pensionPayment);
     if($('principal')) $('principal').value=fmt(m.principal);
-    setText('adminCalculated',rp(m.fees.admin));
     setText('kpiPrincipal',smallRupiah(m.principal));setText('kpiActive',smallRupiah(m.activePayment));setText('kpiPension',smallRupiah(m.pensionPayment));setText('kpiNet',smallRupiah(m.net));
     setText('kpiActiveMonths',m.n1+' bulan aktif');setText('kpiPensionMonths',m.n2+' bulan pensiun');
     setText('maxActiveText',rp(m.cap1));setText('maxPensionText',rp(m.cap2));
@@ -699,10 +751,6 @@ function setupAutoPlafonPanel(){
     setText('pensionRetentionFormula',`${state.pensionRetentionMonths} × ${rp(m.pensionPayment)} = ${rp(m.fees.pensionRetention)}`);
     setText('activeRetentionCount',state.creditProduct==='method1'?'(tidak dikenakan / Metode-1)':`(${m.activeRetentionMonths} × angsuran aktif)`);
     setText('pensionRetentionCount',`(${state.pensionRetentionMonths} × angsuran pensiun)`);
-    $('insurance').value=rp(m.fees.insurance);
-    $('plusAjkNote').textContent=m.ajkQuote.label;
-    $('plusAjkNote').style.color=m.ajkQuote.available?'#52788b':'#b72c41';
-    $('plusOtherAjkFields').hidden=state.ajkType!=='ajk_other';
     setText('feesText',rp(m.totalFees));setText('netText',rp(m.net));
     setText('totalPaidText',rp(m.paid));setText('totalInterestText',rp(m.totalInterest));setText('totalPrincipalText',rp(m.totalPrincipal));setText('endingText',rp(m.balance));
     setText('maturityText',dmy(m.rows[m.rows.length-1].date));
@@ -717,7 +765,10 @@ function setupAutoPlafonPanel(){
         principal:m.principal,netDisbursement:m.net,payment:m.n1?m.activePayment:m.pensionPayment,
         activePayment:m.activePayment,pensionPayment:m.pensionPayment,
         activeMonths:m.n1,pensionMonths:m.n2,tenor:m.tenure,annualInterest:Number(state.interest)||0,
-        fees:m.fees,adminPercent:Number(state.adminPercent)||0,ajkType:state.ajkType,ajkProvider:state.ajkType==='ajk_other'?state.ajkOtherCompany:state.ajkType==='ajk'?'CHUBB':'Tanpa AJK',ajkNote:m.ajkQuote.label,totalFees:m.totalFees,totalPayment:m.paid,totalInterest:m.totalInterest,
+        fees:m.fees,adminMode:m.adminMode,adminPercent:m.adminPercent,
+        ajkType:state.ajkType,ajkProvider:state.ajkType==='ajk_other'?state.ajkOtherCompany:state.ajkType==='ajk'?'CHUBB':'Tanpa AJK',
+        ajkNote:m.ajkQuote.label,ajkDiscountPercent:m.ajkQuote.discountPercent,ajkDiscountAmount:m.ajkQuote.discountAmount,ajkGrossPremium:m.ajkQuote.grossPremium,
+        totalFees:m.totalFees,totalPayment:m.paid,totalInterest:m.totalInterest,
         balance:m.balance,capActive:m.cap1,capPension:m.cap2,
         startDate:state.startDate,birthDate:state.birth,
         activeCap:state.activeCap,pensionCap:state.pensionCap,good:!!m.good,
@@ -830,8 +881,8 @@ function setupAutoPlafonPanel(){
     showTab(btn.dataset.tab);
   }));
   $('maximumBtn').addEventListener('click',()=>{state.loanMode='maximum';state.paymentMode='auto';state.finalMode='fixed';applyInputs();render();});
-  $('presetBtn').addEventListener('click',()=>{state={...initial,creditProduct:state.creditProduct,paymentMode:'reference'};if(embedded)state.reference=newReference(productCode(state));applyInputs();render();});
-  $('resetBtn').addEventListener('click',()=>{if(confirm('Kembalikan data ke kondisi awal dengan perhitungan angsuran otomatis?')){state={...initial,creditProduct:state.creditProduct};if(embedded)state.reference=newReference(productCode(state));applyInputs();render();}});
+  $('presetBtn').addEventListener('click',()=>{state={...pdfExample,creditProduct:state.creditProduct,paymentMode:'reference'};if(embedded)state.reference=newReference(productCode(state));applyInputs();render();});
+  $('resetBtn').addEventListener('click',()=>{if(confirm('Kembalikan data ke kondisi awal dengan perhitungan angsuran otomatis?')){state=newSimulation(state.creditProduct);if(embedded)state.reference=newReference(productCode(state));applyInputs();render();}});
   function requestPrint(mode){
     if(!current||current.errors.length){alert('Perbaiki data simulasi terlebih dahulu.');return;}
     if(embedded){
@@ -876,7 +927,7 @@ function setupAutoPlafonPanel(){
   window.addEventListener('appinstalled',()=>{$('installBtn').classList.add('hide');});
   // Registration performed by the main application shell.
   // Export for standalone self-check; no persistence, no external communication.
-  window.__creditSimulatorTest={calculate:calc,reference:{...initial},snapshot:()=>({interest:state.interest,adminPercent:state.adminPercent,adminAmount:current?.fees?.admin,firstInterest:current?.rows?.[0]?.interest,paymentMode:state.paymentMode,principal:current?.principal,maxLoan:current?.maxLoan,activePayment:current?.activePayment,pensionPayment:current?.pensionPayment,produk:productCode(state),metode:productMethod(state),retensiAktifMonths:current?.activeRetentionMonths,retensiPensiunMonths:state.pensionRetentionMonths,retensiAktif:current?.fees?.adp,retensiPensiun:current?.fees?.pensionRetention,totalPotongan:current?.totalFees,danaBersih:current?.net,totalInterest:current?.totalInterest,cardRows:current?.rows.length})};
+  window.__creditSimulatorTest={calculate:calc,reference:{...pdfExample},snapshot:()=>({interest:state.interest,adminPercent:state.adminPercent,adminAmount:current?.fees?.admin,firstInterest:current?.rows?.[0]?.interest,paymentMode:state.paymentMode,principal:current?.principal,maxLoan:current?.maxLoan,activePayment:current?.activePayment,pensionPayment:current?.pensionPayment,produk:productCode(state),metode:productMethod(state),retensiAktifMonths:current?.activeRetentionMonths,retensiPensiunMonths:state.pensionRetentionMonths,retensiAktif:current?.fees?.adp,retensiPensiun:current?.fees?.pensionRetention,totalPotongan:current?.totalFees,danaBersih:current?.net,totalInterest:current?.totalInterest,cardRows:current?.rows.length})};
   function newReference(code){
     const stamp = new Date().toLocaleDateString('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).replaceAll('-','');
     const random = Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -901,7 +952,7 @@ function setupAutoPlafonPanel(){
         }
       }
       if(command.event==='request-snapshot')render();
-      if(command.event==='reset'){state={...initial,creditProduct:state.creditProduct};state.reference=newReference(productCode(state));synchronizeRetirement();applyInputs();render();}
+      if(command.event==='reset'){state=newSimulation(state.creditProduct);state.reference=newReference(productCode(state));synchronizeRetirement();applyInputs();render();}
     });
   }
   applyInputs();render();

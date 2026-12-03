@@ -1,10 +1,11 @@
-/* Simulasi Kredit PWA — GitHub Pages. Cache V63. */
-const APP_CACHE_VERSION = 'simkredit-prk-20261031-v70-unified-ui';
+/* Simulasi Kredit PWA — portable root or subdirectory hosting. */
+const APP_CACHE_VERSION = 'simkredit-20261127-v78-maturity-age';
 const APP_URL = new URL('./', self.registration.scope).href;
 const ASSET_PATHS = ['./kredit-usaha-prk.html','./kendaraan.html','./vehicle-calc.js','./vehicle-ui.js','./', './index.html', './manifest.webmanifest',
   './firebase-monitor.js','./pegawai-plus.html','./report-export.js',
   './online-funding-admin.js','./user-management.js','./theme.css',
-  './theme.js','./deposito.html','./icon-192.png','./icon-512.png',
+  './theme.js','./premium-v2.css','./premium-v2.js','./deposito.html','./kalkulator-nim/','./kalkulator-nim/index.html',
+  './icon-192.png','./icon-512.png',
   './apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
@@ -68,12 +69,16 @@ self.addEventListener('fetch', event => {
           await cache.put(req, fresh.clone());
         }
         return fresh;
-      } catch (_) { return (await caches.match(req)) || Response.error(); }
+      } catch (_) {
+        const cache = await caches.open(APP_CACHE_VERSION);
+        return (await cache.match(req, {ignoreSearch:true})) || Response.error();
+      }
     })());
     return;
   }
   event.respondWith((async () => {
-    const hit = await caches.match(req);
+    const cache = await caches.open(APP_CACHE_VERSION);
+    const hit = await cache.match(req, {ignoreSearch:url.pathname.endsWith('.css')});
     if (hit) return hit;
     try { return await fetch(req); }
     catch (_) { return Response.error(); }

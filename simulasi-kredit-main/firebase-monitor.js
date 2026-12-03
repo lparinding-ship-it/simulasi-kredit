@@ -3,12 +3,12 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,setPersistence,browserLocalPersistence,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,getDoc,setDoc,updateDoc,collection,addDoc,getDocs,query,orderBy,limit,writeBatch,serverTimestamp,runTransaction,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js';
-const firebaseConfig={apiKey:'AIzaSyCmnNBGBYkcYjwy3TmvWChKOoEp-bcXnoM',authDomain:'monitoring-simulasi-kredit.firebaseapp.com',projectId:'monitoring-simulasi-kredit',storageBucket:'monitoring-simulasi-kredit.firebasestorage.app',messagingSenderId:'1020478516816',appId:'1:1020478516816:web:ec90cb83008366b85b2b55'};
+const firebaseConfig = {"projectId":"simulasi-kredit-lparinding","appId":"1:1019902859826:web:2ebba2d00562ec34483a2b","storageBucket":"simulasi-kredit-lparinding.firebasestorage.app","apiKey":"AIzaSyBnRkWwyvoFOIDcmBr7ltD-xiAbLliY7B0","authDomain":"simulasi-kredit-lparinding.firebaseapp.com","messagingSenderId":"1019902859826","projectNumber":"1019902859826","version":"2"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let actor=null,stopProfileWatch=null;
 const allowedActions=new Set(['open_app','save_simulation','print_summary','print_schedule','download_csv','deposito_open','deposito_simulate','deposito_lead_save','deposito_lead_placed','deposito_lead_lost','deposito_lead_delete','deposito_offer','deposito_export','deposito_closing_submitted','deposito_closing_verified','deposito_closing_rejected']);
 const formats={'Kredit KPEG Plus Skema-3 (THT)':'KREDIT SKEMA 3 (THT)','KREDIT PEGAWAI PLUS - METODE 1 (3F)':'KREDIT PEGAWAI PLUS METODE 1','KREDIT PEGAWAI PLUS - METODE 2 (3G)':'KREDIT PEGAWAI PLUS METODE 2'};
-const friendly=e=>String(e?.code||'').includes('permission-denied')?'Izin Firebase ditolak. Periksa Firestore Rules dan status Admin.':String(e?.code||'').includes('invalid-credential')?'Email atau kata sandi salah.':String(e?.code||'').includes('unauthorized-domain')?'Domain GitHub Pages belum diizinkan di Firebase Authentication.':e?.message||String(e);
+const friendly=e=>String(e?.code||'').includes('permission-denied')?'Izin Firebase ditolak. Periksa Firestore Rules dan status Admin.':String(e?.code||'').includes('invalid-credential')?'Email atau kata sandi salah.':String(e?.code||'').includes('unauthorized-domain')?'Domain web ini belum diizinkan di Firebase Authentication.':e?.message||String(e);
 const showStatus=(s,bad=false)=>{const el=$('monitorLoginStatus');if(el){el.textContent=s;el.classList.toggle('monitor-error',bad);}};
 const fireIdentity=(signedIn)=>window.dispatchEvent(new CustomEvent('sim-firebase-identity',{detail:{signedIn,identity:actor}}));
 const eventIdentity=(signedIn)=>window.dispatchEvent(new CustomEvent('sim-monitor-identity',{detail:{signedIn}}));
@@ -46,20 +46,23 @@ async function loadAdmin(){
     activities:a.docs.filter(x=>x.data().deleted!==true).map(x=>({id:x.id,...x.data(),createdAt:iso(x.data().createdAt),product:formats[x.data().product]||x.data().product})),
     closings:c.docs.map(x=>({id:x.id,...x.data(),createdAt:iso(x.data().createdAt),updatedAt:iso(x.data().updatedAt),verifiedAt:x.data().verifiedAt?iso(x.data().verifiedAt):'',history:[{action:'submit'}]})),
     audits:d.docs.map(x=>({id:x.id,...x.data(),at:iso(x.data().deletedAt),count:1})),
-    users:u.docs.map(x=>({uid:x.id,fullName:String(x.data().fullName||''),branch:String(x.data().branch||x.data().Branch||'')}))
+    users:u.docs.map(x=>({uid:x.id,fullName:String(x.data().fullName||''),branch:String(x.data().branch||x.data().Branch||'')})),
+    coverage:'Data mencakup paling banyak 500 aktivitas terbaru, 300 closing terbaru, dan 50 catatan arsip terbaru. Filter dan ekspor berlaku pada data yang dimuat.'
   };
 }
 async function deleteActivities(ids,reason){
   if(!actor?.isAdmin)throw Error('Hanya Administrator boleh menghapus aktivitas.');
   if(!Array.isArray(ids)||ids.length<1||ids.length>100)throw Error('Pilih 1–100 aktivitas.');
   reason=String(reason||'').trim();if(reason.length<5||reason.length>160)throw Error('Alasan 5–160 karakter.');
-  // Each atomic batch creates an immutable audit document before the corresponding delete.
-  for(let start=0;start<ids.length;start+=5){
+  ids=[...new Set(ids)];
+  if(ids.some(id=>typeof id!=='string'||!/^[\w-]{8,160}$/.test(id)))throw Error('ID aktivitas tidak sah.');
+  // Preserve the original record; every archive change has an atomic, immutable audit.
+  // Four record/audit pairs leave room within Firestore's batch rule access limit.
+  for(let start=0;start<ids.length;start+=4){
     const batch=writeBatch(db);
-    for(const id of ids.slice(start,start+5)){
-      if(!/^[\w-]{8,160}$/.test(id))throw Error('ID aktivitas tidak sah.');
+    for(const id of ids.slice(start,start+4)){
       batch.set(doc(db,'activityDeletionAudit',id),{activityId:id,deletedByUid:actor.uid,deletedByName:actor.fullName,deletedAt:serverTimestamp(),reason});
-      batch.delete(doc(db,'activities',id));
+      batch.update(doc(db,'activities',id),{deleted:true,deletedAt:serverTimestamp(),deletedByUid:actor.uid,deletedByName:actor.fullName,deleteReason:reason});
     }
     await batch.commit();
   }
@@ -179,7 +182,7 @@ window.SIM_MONITOR_AUDIT=async action=>{
 $('monitorLoginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('monitorLoginSubmit');btn.disabled=true;showStatus('Memeriksa akun Firebase…');try{await signInWithEmailAndPassword(auth,$('monitorEmail').value.trim(),$('monitorPassword').value);$('monitorPassword').value='';}catch(err){showStatus(friendly(err),true);}finally{btn.disabled=false;}});
 $('monitorLogout').addEventListener('click',async()=>{await signOut(auth);$('monitorPassword').value='';clearSession();showStatus('Anda telah keluar.');});
 $('monitorResetPassword')?.addEventListener('click',async()=>{
-  const email=$('monitorEmail').value.trim();if(!email){showStatus('Isi email akun AO terlebih dahulu.',true);return;}
+  const email=$('monitorEmail').value.trim();if(!email){showStatus('Isi email akun aplikasi terlebih dahulu.',true);return;}
   const button=$('monitorResetPassword');button.disabled=true;
   try{await sendPasswordResetEmail(auth,email);showStatus('Jika email terdaftar, pesan aktivasi/atur ulang sandi dikirim. Periksa kotak masuk atau spam.');}
   catch(err){showStatus('Gagal mengirim email aktivasi: '+friendly(err),true);}

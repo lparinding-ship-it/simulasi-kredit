@@ -1,0 +1,825 @@
+/* V2 screen layout for the three products that share the core calculator. */
+@media screen {
+  body.v2-core.ui-kredit-awal #coreMain {
+    --v2-ink: #102b4e;
+    --v2-muted: #4a6280;
+    --v2-border: #d7e2ef;
+    --v2-surface: #fff;
+    --v2-mist: #f2f6fc;
+    --v2-blue: #114e9a;
+    --v2-focus: #176ed6;
+    --v2-focus-halo: #176ed628;
+    --v2-shadow: 0 12px 28px -19px #1739676b, 0 3px 8px #1539680a;
+    --v2-risk: #a02037;
+    --v2-risk-bg: #fff1f3;
+    --v2-risk-border: #e9b7c0;
+    --v2-watch: #784706;
+    --v2-watch-bg: #fff6e5;
+    --v2-watch-border: #e8c88c;
+    --v2-ok: #125e50;
+    --v2-ok-bg: #eaf7f3;
+    --v2-ok-border: #a9d6cd;
+    --v2-blue-disc: #2865b2;
+    --v2-coral-disc: #dc5060;
+    max-width: 92rem;
+    padding-inline: clamp(0.875rem, 3.3vw, 3.25rem);
+  }
+
+  html[data-app-theme="dark"] body.v2-core.ui-kredit-awal #coreMain {
+    --v2-ink: #f0f5ff;
+    --v2-muted: #b7c9df;
+    --v2-border: #3c5573;
+    --v2-surface: #172b43;
+    --v2-mist: #14253b;
+    --v2-blue: #a7d0ff;
+    --v2-focus: #70afff;
+    --v2-focus-halo: #70afff3f;
+    --v2-shadow: 0 14px 26px -16px #0008, 0 3px 9px #0003;
+    --v2-risk: #ffd0d8;
+    --v2-risk-bg: #462736;
+    --v2-risk-border: #995263;
+    --v2-watch: #ffe3a8;
+    --v2-watch-bg: #443528;
+    --v2-watch-border: #886542;
+    --v2-ok: #c0f3e6;
+    --v2-ok-bg: #193b3b;
+    --v2-ok-border: #538982;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .layout {
+    grid-template-columns: clamp(18.75rem, 24vw, 21.875rem) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.75rem);
+    align-items: start;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain :is(.print-facility, .hero, .salary-highlight, .product-summary, .overview .capacity, #netHint) {
+    display: none !important;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .v2-dashboard:not([hidden]) {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    margin-bottom: 1.5rem;
+    color: var(--v2-ink);
+  }
+
+  .v2-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.62fr);
+    align-items: end;
+    gap: clamp(1.125rem, 2.1vw, 2rem);
+    padding: clamp(1.375rem, 2.8vw, 2.5rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #497eb5;
+    border-radius: 1.375rem;
+    color: #fff;
+    background: linear-gradient(112deg, #0a2040 0%, #10376d 49%, #1356af 100%);
+    box-shadow: inset 0 1px #ffffff24, inset 0 -8px 20px #071f4322, 0 16px 27px -17px #103869b5;
+  }
+
+  .v2-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background:
+      radial-gradient(ellipse at 98% 3%, #b6dcff37, #5ab3fa0d 48%, transparent 72%),
+      linear-gradient(158deg, #d7ebff0d, transparent 48%);
+  }
+
+  .v2-hero-main,
+  .v2-hero-net,
+  .v2-hero-meta > div {
+    min-width: 0;
+  }
+
+  .v2-hero-main {
+    container-type: inline-size;
+  }
+
+  .v2-kicker {
+    display: block;
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 760;
+    letter-spacing: 0.07em;
+    line-height: 1.42;
+    text-transform: uppercase;
+  }
+
+  .v2-hero-main .v2-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #fbe0a3;
+  }
+
+  .v2-hero-main .v2-kicker::before {
+    flex: 0 0 1.25rem;
+    height: 2px;
+    border-radius: 1rem;
+    content: "";
+    background: #e8b65f;
+    box-shadow: 0 0 10px #e8b65f5c;
+  }
+
+  .v2-plafon {
+    display: block;
+    margin: 0.38rem 0 0;
+    color: #fff;
+    font-size: clamp(2rem, 4.4vw, 4.5rem);
+    font-size: clamp(2rem, 10.85cqi, 4.5rem);
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums lining-nums;
+    overflow-wrap: anywhere;
+    text-shadow: 0 3px 5px #061e4b4d;
+  }
+
+  .v2-hero-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.62fr) minmax(0, 1fr);
+    gap: 0.625rem 1.125rem;
+    padding-top: 0.875rem;
+    margin: 1.125rem 0 0;
+    border-top: 1px solid #c9e4ff4d;
+  }
+
+  .v2-hero-meta :is(dt, dd),
+  .v2-kpi-pair :is(dt, dd),
+  .v2-facility-grid :is(dt, dd) {
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .v2-hero-meta dt {
+    color: #d6e8ff;
+    font-size: 0.875rem;
+  }
+
+  .v2-hero-meta dd {
+    margin-top: 0.1875rem;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 720;
+  }
+
+  .v2-hero-net {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 0;
+    padding: clamp(1rem, 1.6vw, 1.375rem);
+    border: 1px solid #d0e7ff61;
+    border-radius: 1rem;
+    color: #f4f8ff;
+    background: #071f475c;
+    box-shadow: inset 0 1px #ffffff24, 0 4px 12px #0c2b6026;
+  }
+
+  .v2-hero-net .v2-kicker {
+    color: #dcecff;
+    letter-spacing: 0.055em;
+  }
+
+  .v2-net-value {
+    display: block;
+    color: #fff;
+    font-size: clamp(1.1875rem, 2.03vw, 1.8125rem);
+    line-height: 1.15;
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums lining-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .v2-hero-net[data-state="unavailable"] .v2-net-value {
+    color: #d6e5f7;
+  }
+
+  .v2-hero-net[data-state="risk"] :is(.v2-net-value, small) {
+    color: #ffd5dc;
+  }
+
+  .v2-hero-net small {
+    color: #e1edfc;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .v2-net-age {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    padding-top: 0.625rem;
+    margin: 0.25rem 0 0;
+    border-top: 1px solid #d0e7ff45;
+    color: #e1edfc;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .v2-net-age dd {
+    margin: 0;
+    color: #fff;
+    font-weight: 720;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .v2-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.875rem;
+    min-width: 0;
+  }
+
+  .v2-kpi {
+    --v2-state-ink: var(--v2-blue);
+    --v2-state-bg: var(--v2-mist);
+    --v2-state-border: var(--v2-border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: clamp(0.9375rem, 1.4vw, 1.25rem);
+    border: 1px solid var(--v2-state-border);
+    border-top: 3px solid var(--v2-state-ink);
+    border-radius: 1rem;
+    background: linear-gradient(161deg, var(--v2-surface) 42%, var(--v2-state-bg));
+    color: var(--v2-ink);
+    box-shadow: var(--v2-shadow);
+  }
+
+  .v2-kpi[data-state="risk"] {
+    --v2-state-ink: var(--v2-risk);
+    --v2-state-bg: var(--v2-risk-bg);
+    --v2-state-border: var(--v2-risk-border);
+  }
+
+  .v2-kpi[data-state="watch"] {
+    --v2-state-ink: var(--v2-watch);
+    --v2-state-bg: var(--v2-watch-bg);
+    --v2-state-border: var(--v2-watch-border);
+  }
+
+  .v2-kpi[data-state="ok"] {
+    --v2-state-ink: var(--v2-ok);
+    --v2-state-bg: var(--v2-ok-bg);
+    --v2-state-border: var(--v2-ok-border);
+  }
+
+  .v2-kpi[data-state="unavailable"] {
+    --v2-state-ink: var(--v2-muted);
+  }
+
+  .v2-kpi-label {
+    margin: 0;
+    color: var(--v2-ink);
+    font-size: 0.9375rem;
+    font-weight: 755;
+    line-height: 1.35;
+  }
+
+  .v2-kpi-value {
+    display: block;
+    width: 100%;
+    margin: 0.08rem 0 0.125rem;
+    font-size: clamp(1.375rem, 2.35vw, 2rem);
+    line-height: 1.13;
+    font-weight: 810;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--v2-state-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .v2-kpi-pair {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--v2-border);
+  }
+
+  .v2-kpi-pair dt,
+  .v2-kpi-note {
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+    line-height: 1.48;
+  }
+
+  .v2-kpi-pair dd {
+    color: var(--v2-ink);
+    font-size: 0.9375rem;
+    font-weight: 730;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .v2-kpi-note {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .v2-status {
+    display: inline-flex;
+    max-width: 100%;
+    padding: 0.32rem 0.56rem;
+    border: 1px solid var(--v2-state-border, var(--v2-border));
+    border-radius: 0.5rem;
+    background: var(--v2-state-bg, var(--v2-mist));
+    color: var(--v2-state-ink, var(--v2-muted));
+    font-size: 0.875rem;
+    font-weight: 710;
+    line-height: 1.36;
+    overflow-wrap: anywhere;
+  }
+
+  .v2-status[hidden] {
+    display: none;
+  }
+
+  .v2-facility {
+    padding: clamp(1rem, 1.75vw, 1.5rem);
+    border: 1px solid var(--v2-border);
+    border-radius: 1rem;
+    background: var(--v2-surface);
+    box-shadow: var(--v2-shadow);
+  }
+
+  .v2-section-title {
+    margin: 0 0 0.9rem;
+    color: var(--v2-ink);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.25;
+    font-weight: 790;
+    letter-spacing: -0.028em;
+  }
+
+  .v2-facility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1.125rem;
+    margin: 0;
+  }
+
+  .v2-facility-grid dt {
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+  }
+
+  .v2-facility-grid dd {
+    margin-top: 0.1875rem;
+    color: var(--v2-ink);
+    font-size: 0.9375rem;
+    font-weight: 725;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .v2-facility-note {
+    margin: 0.875rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--v2-border);
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+    line-height: 1.48;
+  }
+
+  .v2-facility-note[data-state="risk"] { color: var(--v2-risk); }
+  .v2-facility-note[data-state="watch"] { color: var(--v2-watch); }
+
+  body.v2-core.ui-kredit-awal #coreMain .results > .section-kicker.print-section {
+    margin: 1.375rem 0 0.75rem;
+    color: var(--v2-ink);
+    font-size: 1.125rem;
+    font-weight: 790;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .results > .section-kicker.print-section > span {
+    display: none;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .results :is(.metric, .composition, .capacity, .disbursement, .schedule) {
+    border: 1px solid var(--v2-border);
+    border-radius: 1rem;
+    box-shadow: var(--v2-shadow);
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .metric {
+    display: block;
+    min-width: 0;
+    padding: clamp(0.9375rem, 1.4vw, 1.25rem);
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .metric :is(span, small) {
+    display: block;
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .metric strong {
+    display: block;
+    margin: 0.5rem 0 0.375rem;
+    color: var(--v2-blue);
+    text-align: start;
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-weight: 790;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-app-theme="dark"] body.v2-core.ui-kredit-awal #coreMain .metric strong {
+    color: var(--v2-blue) !important;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain #net[data-v2-net-state="unavailable"] {
+    color: var(--v2-muted) !important;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain #net[data-v2-net-state="risk"] {
+    color: var(--v2-risk) !important;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .v2-screen-net-hint[hidden] {
+    display: none;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .composition h2 {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    color: var(--v2-ink);
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .composition-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(1rem, 2.15vw, 2rem);
+    align-items: center;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .donut {
+    --v2-donut-size: clamp(9.25rem, 14vw, 12.5rem);
+    position: relative;
+    isolation: isolate;
+    flex: 0 0 var(--v2-donut-size);
+    width: var(--v2-donut-size);
+    height: var(--v2-donut-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset 0 2px 4px #ffffff5e, inset 0 -8px 13px #0b163a38, 0 9px 16px -10px #163b77bf;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .donut::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    border-radius: 50%;
+    background: linear-gradient(126deg, #f5faff40, transparent 48%, #15294d39 90%);
+    pointer-events: none;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .donut > div {
+    width: 70%;
+    height: 70%;
+    background: var(--v2-surface);
+    color: var(--v2-ink);
+    box-shadow: 0 1px 6px #061c3d48, inset 0 2px 5px #162f532c;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .donut strong {
+    color: var(--v2-ink);
+    font-size: clamp(1.75rem, 2.85vw, 2.5rem);
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .donut span {
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .legend {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .legend p {
+    position: relative;
+    margin: 0 0 0.75rem;
+    padding-left: 1rem;
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .legend i {
+    position: absolute;
+    top: 0.36em;
+    left: 0;
+    background: var(--v2-blue-disc);
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .legend i.mint {
+    background: var(--v2-coral-disc);
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .legend strong {
+    color: var(--v2-ink);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums lining-nums;
+    overflow-wrap: anywhere;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .legend .v2-legend-percent:not([hidden]) {
+    display: inline-block;
+    margin-inline-start: 0.4rem;
+    padding: 0.12rem 0.36rem;
+    border-radius: 0.375rem;
+    background: var(--v2-mist);
+    color: var(--v2-blue);
+    font-size: 0.875rem;
+    font-weight: 720;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain #interestLabel {
+    color: var(--v2-ink);
+  }
+
+  @media (min-width: 42.01rem) {
+    body.v2-core.ui-kredit-awal #coreMain .composition-inner {
+      display: grid;
+      grid-template-columns: minmax(10rem, 0.85fr) minmax(0, 1fr);
+      gap: clamp(1rem, 3vw, 3rem);
+    }
+
+    body.v2-core.ui-kredit-awal #coreMain .composition-inner .donut {
+      justify-self: center;
+    }
+
+    body.v2-core.ui-kredit-awal #coreMain .legend p {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0.75rem 0 0.75rem 1.125rem;
+      border-bottom: 1px solid var(--v2-border);
+      font-size: 1rem;
+    }
+
+    body.v2-core.ui-kredit-awal #coreMain .legend p:last-child {
+      border-bottom: 0;
+    }
+
+    body.v2-core.ui-kredit-awal #coreMain .legend i {
+      top: 1.15rem;
+    }
+
+    body.v2-core.ui-kredit-awal #coreMain .legend strong {
+      grid-column: 1 / -1;
+      font-size: 1.125rem;
+    }
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs {
+    padding: clamp(0.875rem, 1.5vw, 1.375rem);
+    border: 1px solid var(--v2-border);
+    border-radius: 1.125rem;
+    box-shadow: var(--v2-shadow);
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs .section-title {
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs .section-title h2 {
+    font-size: 1.125rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .input-group {
+    padding: clamp(0.875rem, 1.5vw, 1.125rem);
+    border-color: var(--v2-border);
+    border-radius: 0.875rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .input-group-title {
+    color: var(--v2-ink);
+    font-size: 0.875rem;
+    line-height: 1.38;
+    letter-spacing: 0.018em;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .input-group-title small,
+  body.v2-core.ui-kredit-awal #coreMain .inputs :is(.hint, .field-note, .ao-manual-help) {
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs label {
+    color: var(--v2-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .cpns-age-inner {
+    flex-wrap: wrap;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .cpns-age-meta {
+    flex: 1 1 10.5rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .cpns-age-value {
+    white-space: normal;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .cpns-age-badge {
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    border: 0;
+    padding: 0;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .cpns-age-badge label {
+    font-size: 0.75rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs label .v2-money-preview:not([hidden]) {
+    display: block;
+    margin-top: 0.18rem;
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+    font-weight: 580;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums lining-nums;
+    overflow-wrap: anywhere;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs :is(input:not([type="checkbox"]):not([type="range"]), select) {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.75rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    border-radius: 0.625rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs input[type="number"] {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs .field {
+    min-width: 0;
+    min-height: 2.75rem;
+    border-radius: 0.625rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs .field > span {
+    padding-inline: 0.65rem;
+    color: var(--v2-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs :is(input, select, textarea, button, summary):focus-visible {
+    outline: 2px solid var(--v2-focus);
+    outline-offset: 2px;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs .field:focus-within {
+    outline: 2px solid var(--v2-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--v2-focus-halo);
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs .field > input:focus-visible {
+    outline: 0;
+    box-shadow: none;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs .quick {
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  body.v2-core.ui-kredit-awal #coreMain .inputs .quick button {
+    min-height: 2rem;
+    font-size: 0.875rem;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .v2-kpi,
+    body.v2-core.ui-kredit-awal #coreMain .metric {
+      transition: box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .v2-kpi:hover,
+    body.v2-core.ui-kredit-awal #coreMain .metric:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px -20px #133e7e75;
+    }
+  }
+
+  @media (max-width: 68rem) {
+    body.v2-core.ui-kredit-awal #coreMain .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .v2-kpis,
+    body.v2-core.ui-kredit-awal #coreMain .metrics {
+      gap: 0.625rem;
+    }
+
+    .v2-hero-meta {
+      gap: 0.625rem;
+    }
+  }
+
+  @media (max-width: 42rem) {
+    .v2-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.125rem;
+      border-radius: 1.125rem;
+    }
+
+    .v2-hero-meta {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr) minmax(0, 0.9fr);
+    }
+
+    .v2-kpis,
+    body.v2-core.ui-kredit-awal #coreMain :is(.metrics, .overview) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .v2-facility-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 26rem) {
+    .v2-hero-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .v2-hero-meta > :first-child {
+      grid-column: 1 / -1;
+    }
+
+    .v2-hero {
+      padding: 1.125rem;
+    }
+
+    .v2-plafon {
+      letter-spacing: -0.055em;
+    }
+
+    body.v2-core.ui-kredit-awal #coreMain .composition-inner {
+      justify-content: center;
+    }
+  }
+}
+
+@media print {
+  #coreMain :is(.v2-dashboard, .v2-screen-net-hint, .v2-legend-percent, .v2-money-preview) {
+    display: none !important;
+  }
+}
