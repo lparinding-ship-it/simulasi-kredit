@@ -1980,7 +1980,11 @@ body.plus-document-preview .bank-plus-emphasis .bs-total strong{font-size:20pt!i
 <p class="hint">Isi berdasarkan penawaran/polis; tidak dihitung otomatis.</p>
 </div>
 <div class="computed-row"><span>Premi Kebakaran</span><output id="firePremiumDisplay">Rp 0</output></div>
-</div><div class="insurance-box total-premium-box"><div class="computed-row total-premium-row"><span>Total Premi Asuransi</span><output id="totalInsuranceDisplay">—</output></div></div></div><label for="payoff">Pelunasan kredit lama (Rp)</label><input id="payoff" min="0" required="" type="number" value="0"/></details></section><div aria-live="polite" class="print-gate-notice" id="printGateNotice" role="status"><strong id="printGateTitle">Memeriksa kelayakan cetak...</strong><div id="printGateReasons"></div></div><p id="error" role="alert"></p></form><p class="hint">Hasil diperbarui otomatis saat parameter berubah.</p><div class="monitor-save-card">
+</div><div class="insurance-box total-premium-box"><div class="computed-row total-premium-row"><span>Total Premi Asuransi</span><output id="totalInsuranceDisplay">—</output></div></div></div><label for="payoff">Pelunasan kredit lama (Rp)</label><input id="payoff" min="0" required="" type="number" value="0"/>
+<label for="blockedFunds">Dana Terblokir (Rp)</label>
+<input id="blockedFunds" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="0" aria-describedby="blockedFundsHint"/>
+<p class="hint" id="blockedFundsHint">Nominal ini mengurangi dana bersih diterima.</p>
+</details></section><div aria-live="polite" class="print-gate-notice" id="printGateNotice" role="status"><strong id="printGateTitle">Memeriksa kelayakan cetak...</strong><div id="printGateReasons"></div></div><p id="error" role="alert"></p></form><p class="hint">Hasil diperbarui otomatis saat parameter berubah.</p><div class="monitor-save-card">
   <h3>Simpan ke Monitoring Kredit</h3>
   <p>Setelah diperiksa, simpan nama debitur, THP, plafon, angsuran, dan dana bersih ke Firestore. Hanya administrator berwenang yang dapat membaca riwayat.</p>
   <button class="monitor-primary" id="monitorSave" type="button">Simpan Simulasi ke Database</button>
@@ -2073,7 +2077,9 @@ body.plus-document-preview .bank-plus-emphasis .bs-total strong{font-size:20pt!i
 </div>
 <div class="section-kicker print-section"><span>02</span> RINGKASAN PEMBIAYAAN</div><div class="metrics"><div class="card metric"><span>Total bunga</span><strong id="totalInterest"></strong><small>Sepanjang tenor pinjaman</small></div><div class="card metric"><span>Total pembayaran</span><strong id="total"></strong><small>Pokok + seluruh bunga</small></div><div class="card metric"><span>Dana bersih diterima</span><strong id="net"></strong><small id="netHint">Menunggu perhitungan biaya</small><small id="v2NetHint" class="v2-screen-net-hint" hidden></small></div></div>
 <div class="overview"><div class="card composition"><h2>Komposisi pembayaran</h2><div class="composition-inner"><div class="donut" id="donut"><div><strong id="principalPercent"></strong><span>pokok</span></div></div><div class="legend"><p><i></i>Pokok pinjaman <span class="v2-legend-percent" id="v2PrincipalPercent" hidden></span><strong id="principalLabel"></strong></p><p><i class="mint"></i>Total bunga <span class="v2-legend-percent" id="v2InterestPercent" hidden></span><strong id="interestLabel"></strong></p></div></div></div><div class="card capacity"><div class="section-kicker print-section capacity-kicker"><span>03</span> ANALISIS KEMAMPUAN BAYAR</div><h2>Ringkasan kemampuan</h2><div class="idir-display"><div><span>RASIO ANGSURAN / THP</span><strong id="usedIdir"></strong></div><span class="risk-note">INDIKATOR IDIR</span></div><div class="idir-track"><div id="idirFill"></div></div><div class="detail-row"><span>Plafon sesuai IDIR</span><b id="maxPrincipal"></b></div><div class="detail-row"><span>Akhir pembayaran</span><b id="end"></b></div><div class="detail-row" hidden="" id="ageRow"><span>Usia akhir kredit</span><b id="age"></b></div><p class="status" id="status"></p></div></div>
-<div class="card disbursement"><div class="section-title"><div><div class="section-kicker print-section"><span>04</span> RINCIAN PENCAIRAN</div><h2>Rincian potongan &amp; dana cair</h2></div><span class="method" id="costInsuranceTag">AJK CHUBB</span></div><div class="cost-grid"><div><div class="detail-row"><span id="provisionLabel">Provisi</span><b id="costProvision"></b></div><div class="detail-row"><span id="costAdminLabel">Administrasi</span><b id="costAdmin"></b></div><div class="detail-row" id="costPensionGrossRow" hidden><span>Premi AJK awal (informasi)</span><b id="costPensionGross"></b></div><div class="detail-row pension-discount-print" id="costPensionDiscountRow" hidden><span id="costPensionDiscountLabel">Diskon premi AJK</span><b id="costPensionDiscount"></b></div><div class="detail-row" id="costInsuranceRow"><span id="costInsuranceLabel">Premi AJK</span><b id="costInsurance"></b></div><div class="detail-row" hidden="" id="costFireRow"><span>Premi Asuransi Kebakaran</span><b id="costFire"></b></div><div class="detail-row" hidden="" id="costNotaryRow"><span id="costNotaryLabel">Biaya Notaris</span><b id="costNotary"></b></div><div class="detail-row" hidden="" id="costAppraisalRow"><span id="costAppraisalLabel">Biaya Appraisal</span><b id="costAppraisal"></b></div><div class="detail-row" hidden="" id="costStampRow"><span id="costStampLabel">Biaya Meterai</span><b id="costStamp"></b></div><div class="detail-row" hidden="" id="costOtherRow"><span id="costOtherLabel">Biaya Lainnya</span><b id="costOther"></b></div><div class="detail-row"><span>Pelunasan kredit lama</span><b id="costPayoff"></b></div></div><div class="cost-summary"><div class="detail-row"><span>Total potongan pencairan</span><b id="totalDeductions"></b></div><div class="detail-row" hidden id="costSeparateRow"><span>Biaya dibayar terpisah (di luar potongan)</span><b id="costSeparate"></b></div><div class="detail-row net-row"><span>Dana bersih diterima</span><b id="costNet"></b></div><p class="hint" id="insuranceDetail"></p></div></div><p class="hint rate-source" id="rateSource">Tarif referensi CHUBB: tabel berlabel 1 November 2017 pada file yang diberikan. Premi = plafon × rate (‰) ÷ 1.000.</p></div><div class="card schedule" id="schedule"><div class="section-title"><div><h2>Jadwal angsuran</h2><p class="hint">Rincian pokok, bunga, dan sisa pinjaman setiap bulan.</p></div><div class="schedule-actions"><button class="print-schedule-button" id="printSchedule" type="button">▣ Lihat / Cetak Jadwal Angsuran</button><button class="outline" id="csv" type="button">↓ Unduh CSV</button></div></div><p class="mobile-table-hint" aria-hidden="true">Geser tabel ke samping untuk melihat kolom lainnya <span>→</span></p>
+<div class="card disbursement"><div class="section-title"><div><div class="section-kicker print-section"><span>04</span> RINCIAN PENCAIRAN</div><h2>Rincian potongan &amp; dana cair</h2></div><span class="method" id="costInsuranceTag">AJK CHUBB</span></div><div class="cost-grid"><div><div class="detail-row"><span id="provisionLabel">Provisi</span><b id="costProvision"></b></div><div class="detail-row"><span id="costAdminLabel">Administrasi</span><b id="costAdmin"></b></div><div class="detail-row" id="costPensionGrossRow" hidden><span>Premi AJK awal (informasi)</span><b id="costPensionGross"></b></div><div class="detail-row pension-discount-print" id="costPensionDiscountRow" hidden><span id="costPensionDiscountLabel">Diskon premi AJK</span><b id="costPensionDiscount"></b></div><div class="detail-row" id="costInsuranceRow"><span id="costInsuranceLabel">Premi AJK</span><b id="costInsurance"></b></div><div class="detail-row" hidden="" id="costFireRow"><span>Premi Asuransi Kebakaran</span><b id="costFire"></b></div><div class="detail-row" hidden="" id="costNotaryRow"><span id="costNotaryLabel">Biaya Notaris</span><b id="costNotary"></b></div><div class="detail-row" hidden="" id="costAppraisalRow"><span id="costAppraisalLabel">Biaya Appraisal</span><b id="costAppraisal"></b></div><div class="detail-row" hidden="" id="costStampRow"><span id="costStampLabel">Biaya Meterai</span><b id="costStamp"></b></div><div class="detail-row" hidden="" id="costOtherRow"><span id="costOtherLabel">Biaya Lainnya</span><b id="costOther"></b></div><div class="detail-row"><span>Pelunasan kredit lama</span><b id="costPayoff"></b></div>
+<div class="detail-row" id="costBlockedFundsRow" hidden><span>Dana Terblokir</span><b id="costBlockedFunds"></b></div>
+</div><div class="cost-summary"><div class="detail-row"><span>Total potongan pencairan</span><b id="totalDeductions"></b></div><div class="detail-row" hidden id="costSeparateRow"><span>Biaya dibayar terpisah (di luar potongan)</span><b id="costSeparate"></b></div><div class="detail-row net-row"><span>Dana bersih diterima</span><b id="costNet"></b></div><p class="hint" id="insuranceDetail"></p></div></div><p class="hint rate-source" id="rateSource">Tarif referensi CHUBB: tabel berlabel 1 November 2017 pada file yang diberikan. Premi = plafon × rate (‰) ÷ 1.000.</p></div><div class="card schedule" id="schedule"><div class="section-title"><div><h2>Jadwal angsuran</h2><p class="hint">Rincian pokok, bunga, dan sisa pinjaman setiap bulan.</p></div><div class="schedule-actions"><button class="print-schedule-button" id="printSchedule" type="button">▣ Lihat / Cetak Jadwal Angsuran</button><button class="outline" id="csv" type="button">↓ Unduh CSV</button></div></div><p class="mobile-table-hint" aria-hidden="true">Geser tabel ke samping untuk melihat kolom lainnya <span>→</span></p>
 <div class="table-scroll"><table><thead><tr><th>Bulan</th><th>Tanggal</th><th>Angsuran</th><th>Pokok</th><th>Bunga</th><th>Baki debet</th></tr></thead><tbody id="rows"></tbody><tfoot id="totals"></tfoot></table></div><div class="pagination"><span id="pageInfo"></span><div><button aria-label="Halaman sebelumnya" class="outline" id="prev">←</button><button aria-label="Halaman berikutnya" class="outline" id="next">→</button></div></div></div>
 <details class="notes"><summary>Tentang perhitungan</summary><p>Ketentuan produk mengikuti konfigurasi internal: CPNS/ASN Struktural sampai ulang tahun ke-58, Fungsional/Guru sampai ulang tahun ke-60, serta Kredit Pensiun dan Kredit Usaha sampai ulang tahun ke-75. Jatuh tempo tepat pada tanggal batas masih diperbolehkan; setelahnya muncul notifikasi. Batas IDIR dari THP adalah 95% untuk Kredit CPNS/ASN, 85% untuk Kredit Pensiun, dan 80% untuk Kredit Usaha. Batas usia akhir Kredit Usaha ditetapkan pada ulang tahun ke-75. Pemeriksaan produk dan ketersediaan tarif AJK ditampilkan terpisah.</p><p>Bunga flat dikonversi menjadi EIR bulanan dengan metode RATE setelah angsuran flat dibulatkan ke rupiah. EIR tahunan = EIR bulanan × 12. Angsuran bulanan menggunakan nominal tetap, termasuk bulan terakhir. Nilai tetap tersebut ditentukan dengan pembulatan internal per Rp100. Tingkat bunga anuitas ekuivalen disesuaikan secara matematis ke angsuran tetap setelah pembulatan; komposisi pokok dan bunga bulan terakhir menutup baki debet persis Rp0. Jadwal menggunakan bunga yang dibulatkan ke rupiah.</p><p>Jadwal mengikuti EDATE bulanan berurutan. Plafon berdasarkan IDIR dibulatkan turun ke Rp10.000. Biaya pencairan tidak dimasukkan dalam EIR. Nilai awal plafon, tenor, bunga, gaji, dan IDIR mengikuti contoh Excel. Provisi awal 1% dari plafon dan dapat diubah; administrasi serta pelunasan kredit lama dimulai dari nol. Hasil merupakan simulasi, bukan persetujuan kredit.</p><p>Jika Asuransi AJK dipilih, premi dihitung otomatis dari tanggal lahir, tanggal awal kredit, tenor, dan plafon. Usia asuransi dibulatkan naik ketika sisa usia mencapai 6 bulan. Tenor tarif dibulatkan naik ke tahun penuh mengikuti rumus utama Premi Chubb!M12. Premi dan provisi dibulatkan ke rupiah terdekat. AJK Lain menggunakan nominal premi manual sesuai penawaran resmi. Premi AJK dan Asuransi Kebakaran dapat dihitung bersamaan, tetapi ditampilkan sebagai dua komponen yang terpisah.</p><p>Sumber tarif: RATE PREMI ASURANSI CHUBB.xlsx, sheet Tabel ass Chubb, B7:V63 (usia 18–74 tahun, tenor 1–20 tahun). Nilai tarif sumber dipertahankan. Tarif nol atau di luar tabel memerlukan konfirmasi; tidak dianggap sebagai asuransi gratis. Jika jenis asuransi dipilih tetapi premi belum tersedia, dana bersih belum dapat dihitung. Asuransi Kebakaran dan AJK Lain memakai premi manual dari penawaran polis. Opsi Tanpa Asuransi menghasilkan premi Rp0, bukan pernyataan bahwa kredit tidak memerlukan perlindungan. Biaya Notaris, Appraisal, Meterai, dan Biaya Lainnya hanya berlaku untuk Kredit Usaha, dicatat per komponen. Biaya dibayar terpisah tidak mengurangi dana pencairan. Biaya Lainnya harus diberi keterangan jika lebih dari Rp0. Komponen biaya yang diperhitungkan menyesuaikan produk yang dipilih.</p><p>Alur input aplikasi: Produk Kredit → Tanggal Lahir dan Awal Kredit → Penghasilan Bersih/THP → Batas IDIR (input manual) → Tenor → Suku Bunga → Kapasitas Angsuran dan Plafon Maksimal (otomatis) → Plafon Pengajuan → Biaya dan Asuransi → Hasil Simulasi. Perkiraan plafon dibuat berdasarkan IDIR, tenor, bunga dan angsuran yang dibulatkan; keputusan kredit tetap membutuhkan analisis kelayakan yang terpisah.</p></details><div class="author-credit">Design &amp; Development © 2026 Luther Parinding, S.Si.</div><div class="report-disclaimer">Hasil simulasi bersifat indikatif dan bukan merupakan persetujuan kredit final.</div></section></div><footer>SIMULASI KREDIT <span>Perhitungan dilakukan di perangkat Anda.</span></footer></main>
 <main id="plusMain" hidden>
@@ -2389,7 +2395,13 @@ function calculate(x){
   rows.push({month:i,date,payment,principal:principalDue,interest:interestDue,balance});
  }
  const totalInterest=rows.reduce((s,row)=>s+row.interest,0);
- return {rows,payment,rate:r,totalInterest,total:payment*n,...chargeCalculator(x),flat:((payment-p/n)/p)*100,maxPrincipal:maxPrincipalForInput(x)};
+ const blockedFunds = x.blockedFunds ?? 0;
+ const charges = chargeCalculator(x);
+ if (charges.deductions !== null) {
+  charges.deductions += blockedFunds;
+  charges.net -= blockedFunds;
+ }
+ return {rows,payment,rate:r,totalInterest,total:payment*n,...charges,flat:((payment-p/n)/p)*100,maxPrincipal:maxPrincipalForInput(x)};
 }
 if(typeof module!=='undefined')module.exports={calculate,pmt,rate,nextMonth};
 
@@ -2464,7 +2476,7 @@ function updateDocumentIdentity() {
     ['spDocNo',d.number],['spDocDate',simDate],['spDocDebtor',d.debtor],['spDocUnit',d.unit],['spDocOfficer',d.officer]
   ]) $(id).textContent=show(val);
 }
-const creditFields = ['principal', 'months', 'interest', 'salary', 'idir', 'provisionPercent', 'admin', 'adminPercent', 'payoff', 'notaryFee', 'appraisalFee', 'stampFee', 'otherFee', 'firePremium', 'ajkOtherPremium', 'pensionDiscountPercent'];
+const creditFields = ['principal', 'months', 'interest', 'salary', 'idir', 'provisionPercent', 'admin', 'adminPercent', 'payoff', 'blockedFunds', 'notaryFee', 'appraisalFee', 'stampFee', 'otherFee', 'firePremium', 'ajkOtherPremium', 'pensionDiscountPercent'];
 let result, page = 0;
 // Central print permission (applies to summary, all amortization pages, browser Print, and CSV).
 // Printing is allowed only after the configured age policy and the actual instalment/THP pass.
@@ -2642,6 +2654,8 @@ function showCharges(x) {
   $('businessCostDeduct').textContent = money(result.extraDeducted);
   $('businessCostSeparate').textContent = money(result.extraSeparate);
   $('costPayoff').textContent = money(x.payoff);
+  $('costBlockedFundsRow').hidden = x.blockedFunds === 0;
+  $('costBlockedFunds').textContent = money(x.blockedFunds);
   $('totalDeductions').textContent = money(result.deductions);
   $('costNet').textContent = money(result.net);
   const ajkText = isChubb && i.ajkPremium !== null && i.rate !== null
@@ -2801,7 +2815,9 @@ function csvRows() {
     ['Usia asuransi AJK (tahun)', i.age ?? ''], ['Tenor tarif AJK (tahun)', i.years ?? ''], ['Rate premi AJK (per mil)', i.rate ?? ''],
     ['Total premi asuransi (Rp)', i.premium ?? 'Belum dapat dihitung'], ['Keterangan asuransi', i.message],
     ['Komponen biaya aktif', x.product === 'business' ? 'Provisi; Administrasi %; AJK; Kebakaran; Notaris; Appraisal; Meterai; Biaya Lainnya; Pelunasan Lama' : 'Provisi; Administrasi Rp; AJK; Pelunasan Lama'],
-    ['Pelunasan kredit lama (Rp)', x.payoff], ['Total potongan (Rp)', result.deductions ?? 'Belum dapat dihitung'],
+    ['Pelunasan kredit lama (Rp)', x.payoff],
+    ...(x.blockedFunds > 0 ? [['Dana Terblokir (Rp)', x.blockedFunds]] : []),
+    ['Total potongan (Rp)', result.deductions ?? 'Belum dapat dihitung'],
     ['Dana bersih (Rp)', result.net ?? 'Belum dapat dihitung'], [],
     ['Bulan', 'Tanggal', 'Angsuran', 'Pokok', 'Bunga', 'Baki debet'],
     ...result.rows.map(r => [r.month, r.date, r.payment, r.principal, r.interest, r.balance]),
@@ -2814,12 +2830,15 @@ $('docDate').addEventListener('change',updateDocumentIdentity);
 // Keep a separate explicit selection for each product to avoid carrying a business AJK choice into salary/pension.
 const defaultAjkByProduct = { asn: 'ajk', pension: 'ajk', business: 'none' };
 const ajkByProduct = { ...defaultAjkByProduct };
+const blockedFundsByProduct = { asn: '0', pension: '0', business: '0' };
 let selectedProduct = $('product').value;
 $('insuranceType').value = ajkByProduct[selectedProduct];
 $('product').addEventListener('change', () => {
   ajkByProduct[selectedProduct] = $('insuranceType').value;
+  blockedFundsByProduct[selectedProduct] = $('blockedFunds').value;
   selectedProduct = $('product').value;
   $('insuranceType').value = ajkByProduct[selectedProduct];
+  $('blockedFunds').value = blockedFundsByProduct[selectedProduct];
   setProductIdirLimit(true);
   update();
 });
@@ -2840,6 +2859,7 @@ $('reset').onclick = () => {
   // Keep the calculator in sync with the visible product navigation after reset.
   product.value = activeProduct;
   ajkByProduct[activeProduct] = defaultAjkByProduct[activeProduct];
+  blockedFundsByProduct[activeProduct] = $('blockedFunds').defaultValue;
   $('insuranceType').value = ajkByProduct[activeProduct];
   setNewSimulationDates();
   assignNewReference();

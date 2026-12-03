@@ -15,7 +15,7 @@
   };
   const enableScreenExtras = () => document.body.classList.add('v2-core');
   const currencyFields = [
-    'salary', 'principal', 'admin', 'ajkOtherPremium', 'firePremium', 'payoff',
+    'salary', 'principal', 'admin', 'ajkOtherPremium', 'firePremium', 'payoff', 'blockedFunds',
     'notaryFee', 'appraisalFee', 'stampFee', 'otherFee'
   ];
   const currencyPreviews = new Map();
